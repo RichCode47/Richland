@@ -6,9 +6,9 @@
   --muted: #68716a;
   --paper: #f6f4ee;
   --white: #fffefa;
-  --green: #214f40;
-  --green-dark: #173c30;
-  --orange: #e98155;
+  --green: #26375d;
+  --green-dark: #192746;
+  --orange: #b78b3f;
   --line: #e4e3dc;
   --font-body: "DM Sans", "Segoe UI", sans-serif;
   --font-display: "Manrope", "Segoe UI", sans-serif;
@@ -29,7 +29,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e98155; outline-offset: 4px; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
 
 .site-header {
   width: min(1320px, calc(100% - 96px));
@@ -64,14 +64,14 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid 
 .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: #e78c63; }
 h1, h2, h3, p { margin-top: 0; }
 .hero h1 { margin-bottom: 21px; font: 600 clamp(45px, 5.1vw, 72px)/1.08 var(--font-display); letter-spacing: -.065em; }
-.hero h1 span { color: #e9aa81; }
+.hero h1 span { color: #e7c77f; }
 .hero-copy { max-width: 430px; margin-bottom: 29px; color: #d6e0d9; font-size: 15px; line-height: 1.8; }
 .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 22px; padding: 0 20px; border-radius: 3px; font-size: 12px; font-weight: 700; transition: transform .2s, background .2s; }
 .button:hover { transform: translateY(-2px); }
 .button-light { background: #fffefa; color: var(--green-dark); }
 .button-light span { color: var(--orange); font-size: 16px; }
 .hero-note { display: flex; align-items: center; gap: 13px; margin-top: 51px; color: #c4d2c8; font-size: 11px; }
-.note-stars { color: #efa77e; letter-spacing: 3px; }
+.note-stars { color: #e7c77f; letter-spacing: 3px; }
 .hero-art { position: relative; min-height: 570px; overflow: hidden; background: linear-gradient(150deg, #f3bb91 0%, #e79a76 59%, #d17d60 100%); }
 .art-sun { position: absolute; top: 57px; right: 19%; width: 135px; height: 135px; border-radius: 50%; background: #f7d8aa; }
 .art-orbit { position: absolute; right: -9%; width: 115%; height: 290px; border: 1px solid rgb(255 255 255 / 27%); border-radius: 50%; transform: rotate(-20deg); }
@@ -82,7 +82,7 @@ h1, h2, h3, p { margin-top: 0; }
 .building-back { right: 12%; width: 185px; height: 230px; background: #d7e0ce; }
 .building-front { right: 37%; z-index: 1; width: 220px; height: 270px; box-shadow: 14px 0 rgb(35 70 56 / 10%); }
 .building-front::before { position: absolute; top: -25px; left: -8px; width: 236px; height: 28px; background: #345b4b; content: ""; clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); }
-.building-awning { position: absolute; top: 65px; left: -7px; width: 234px; height: 24px; background: repeating-linear-gradient(90deg, #e98155 0 33px, #f5e9d8 33px 66px); }
+.building-awning { position: absolute; top: 65px; left: -7px; width: 234px; height: 24px; background: repeating-linear-gradient(90deg, #b78b3f 0 33px, #f5e9d8 33px 66px); }
 .building-window { position: absolute; top: 102px; left: 22px; width: 73px; height: 111px; border: 6px solid #345b4b; background: #9eb79e; }
 .building-window::before { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 4px solid #345b4b; content: ""; }
 .building-window::after { position: absolute; top: 50%; right: 0; left: 0; border-top: 4px solid #345b4b; content: ""; }
@@ -133,7 +133,7 @@ h2 span { color: var(--orange); }
 .listing-art-books { background: #c5d5d4; }
 .listing-art-desk { background: #d9cde0; }
 .listing-illustration { position: relative; z-index: 1; color: #345b4b; font-size: 55px; }
-.listing-art-shop .listing-illustration, .listing-art-bakery .listing-illustration { color: #a34f39; }
+.listing-art-shop .listing-illustration, .listing-art-bakery .listing-illustration { color: #8a6431; }
 .listing-art-books .listing-illustration { color: #34555a; }
 .listing-art-desk .listing-illustration { color: #614d70; }
 .listing-badge { position: absolute; bottom: 12px; left: 12px; padding: 6px 8px; background: #fffefa; color: #4a6152; font-size: 8px; font-weight: 800; letter-spacing: .1em; }

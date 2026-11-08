@@ -38,8 +38,11 @@ for (const button of categoryButtons) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "/" && !["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) {
-    event.preventDefault();
-    searchInput.focus();
-  }
+  const activeElement = document.activeElement;
+  const isEditing = activeElement.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(activeElement.tagName);
+
+  if (event.key !== "/" || isEditing) return;
+
+  event.preventDefault();
+  searchInput.focus();
 });

@@ -8,23 +8,27 @@ discovery; it does not yet include university operations or backend services.
 
 The inspected repository contains four files:
 
-- `index.html` — a single-page site with navigation, a hero, six hard-coded
-  community listings, three sample events, and resource links.
+- `index.html` — a single-page site with navigation, a hero, six illustrative
+  academic program cards, three sample learning events, and an admissions
+  preview.
 - `styles.css` — the page's visual styles, mobile breakpoints, and reduced-motion
   handling.
-- `app.js` — client-side listing search, category filters, an empty state, and a
+- `app.js` — client-side program search, credential-level filters, an empty state, and a
   `/` keyboard shortcut to focus search.
 - `README.md` — project description.
 
 ### Existing behavior and issues
 
-- Search and category filters work together against hard-coded card metadata.
+- Search and credential-level filters work together against hard-coded card
+  metadata.
 - The page is responsive and includes focus-visible styles and a reduced-motion
   preference.
-- Listings and events are explicitly sample content, not university records.
-- Resource links use the reserved `.example` email domain and cannot reach a
-  real support address.
-- Event dates are hard-coded without a year or date-aware behavior.
+- Programs and events are explicitly illustrative content, not official
+  university records or an active calendar.
+- The previous community-guide version had resource links pointing to a
+  reserved `.example` email domain; those nonfunctional links were removed in
+  the rebrand.
+- Event dates remain static and are not date-aware.
 - There is no build configuration, package manifest, or automated test suite.
 
 ### Requested modules not present
@@ -36,14 +40,13 @@ learning management system, course materials, assignments, examinations,
 results, transcripts, student information system, or tuition management.
 There is no persisted application data to migrate in the inspected files.
 
-## Initial implementation scope
+## Implemented first step
 
-The first implementation step is the public university homepage and academic
-program discovery, retaining the existing client-side search/filter behavior.
-Admissions, portals, academic records, payments, and Firebase integration
-remain future modules and must be designed and tested before being presented as
-working services. No Firebase credentials or project configuration were found
-in this repository.
+The public university homepage and academic program discovery are in place,
+retaining client-side search and filters. Admissions submission, portals,
+academic records, payments, and Firebase integration remain future modules and
+must be designed and tested before being presented as working services. No
+Firebase credentials or project configuration were found in this repository.
 
 ## Run locally
 
