@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f4ee">
+    <meta
+      name="description"
+      content="Discover local businesses, upcoming events, and helpful community resources with KPOU."
+    >
+    <title>KPOU — Your neighborhood, connected</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home" aria-label="KPOU home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">KPOU<span class="brand-period">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="#discover">Discover</a>
+        <a href="#events">Events</a>
+        <a href="#resources">Resources</a>
+      </nav>
+      <a class="header-link" href="#discover">Explore the guide <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main id="home">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> A guide made for community</p>
+          <h1 id="hero-title">Your neighborhood,<br><span>connected.</span></h1>
+          <p class="hero-copy">
+            Find the places, people, and happenings that make your community feel like home.
+          </p>
+          <a class="button button-light" href="#discover">Explore the guide <span aria-hidden="true">↓</span></a>
+          <div class="hero-note">
+            <span class="note-stars" aria-hidden="true">✳ ✳ ✳</span>
+            <span>Good things are closer than you think.</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-building building-back"></div>
+          <div class="art-building building-front">
+            <div class="building-window"></div>
+            <div class="building-door"></div>
+            <div class="building-awning"></div>
+          </div>
+          <div class="art-tree tree-one"><span></span></div>
+          <div class="art-tree tree-two"><span></span></div>
+          <div class="art-ground"></div>
+          <div class="art-label label-one"><span>✳</span> COMMUNITY</div>
+          <div class="art-label label-two">LOCAL <span>↗</span></div>
+        </div>
+        <div class="hero-index"><span>01</span> / 03</div>
+      </section>
+
+      <section class="discover section-wrap" id="discover" aria-labelledby="discover-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow eyebrow-dark">Get to know your neighborhood</p>
+            <h2 id="discover-title">Good finds, <span>right nearby.</span></h2>
+          </div>
+          <p class="section-intro">
+            From your new favorite lunch spot to the people who make things happen, start exploring here.
+          </p>
+        </div>
+
+        <div class="directory-tools">
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <span class="visually-hidden">Search community listings</span>
+            <input id="listing-search" type="search" placeholder="Search places, services..." autocomplete="off">
+            <kbd>/</kbd>
+          </label>
+          <div class="filter-list" role="group" aria-label="Filter listings by category">
+            <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">Everything</button>
+            <button class="filter-button" type="button" data-category="food" aria-pressed="false">Food &amp; drink</button>
+            <button class="filter-button" type="button" data-category="shops" aria-pressed="false">Shops</button>
+            <button class="filter-button" type="button" data-category="services" aria-pressed="false">Services</button>
+          </div>
+        </div>
+
+        <div class="listing-grid" id="listing-grid" aria-live="polite">
+          <article class="listing-card" data-category="food" data-search="juniper table cafe coffee brunch food">
+            <div class="listing-art listing-art-cafe"><span class="listing-illustration" aria-hidden="true">☕</span><span class="listing-badge">NEIGHBORHOOD FAVORITE</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>FOOD &amp; DRINK</span><span>✳ 4.9</span></div>
+              <h3>Juniper Table</h3>
+              <p>A cozy corner for slow mornings, good coffee, and even better company.</p>
+              <span class="listing-location">⌖ &nbsp;Old Town</span>
+            </div>
+          </article>
+          <article class="listing-card" data-category="shops" data-search="goodkind goods gifts handmade shop makers">
+            <div class="listing-art listing-art-shop"><span class="listing-illustration" aria-hidden="true">✿</span><span class="listing-badge">LOCALLY LOVED</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>SHOPS</span><span>✳ 4.8</span></div>
+              <h3>Goodkind Goods</h3>
+              <p>Thoughtful finds and handmade treasures from makers around the way.</p>
+              <span class="listing-location">⌖ &nbsp;Market Street</span>
+            </div>
+          </article>
+          <article class="listing-card" data-category="services" data-search="common ground community garden plants volunteer services">
+            <div class="listing-art listing-art-garden"><span class="listing-illustration" aria-hidden="true">♧</span><span class="listing-badge">GROWING TOGETHER</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>COMMUNITY</span><span>✳ 5.0</span></div>
+              <h3>Common Ground</h3>
+              <p>A shared garden where neighbors grow fresh food and friendships.</p>
+              <span class="listing-location">⌖ &nbsp;Riverside</span>
+            </div>
+          </article>
+          <article class="listing-card" data-category="food" data-search="little ember bakery bread pastries food">
+            <div class="listing-art listing-art-bakery"><span class="listing-illustration" aria-hidden="true">♨</span><span class="listing-badge">FRESH EVERY MORNING</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>FOOD &amp; DRINK</span><span>✳ 4.7</span></div>
+              <h3>Little Ember Bakery</h3>
+              <p>Warm bread, seasonal pastries, and a reason to take the long way home.</p>
+              <span class="listing-location">⌖ &nbsp;East End</span>
+            </div>
+          </article>
+          <article class="listing-card" data-category="shops" data-search="second story books bookstore reading shop">
+            <div class="listing-art listing-art-books"><span class="listing-illustration" aria-hidden="true">▤</span><span class="listing-badge">TURN A NEW PAGE</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>SHOPS</span><span>✳ 4.9</span></div>
+              <h3>Second Story Books</h3>
+              <p>Well-loved stories, new discoveries, and recommendations from real readers.</p>
+              <span class="listing-location">⌖ &nbsp;Arts District</span>
+            </div>
+          </article>
+          <article class="listing-card" data-category="services" data-search="neighbor desk help community services support">
+            <div class="listing-art listing-art-desk"><span class="listing-illustration" aria-hidden="true">⌂</span><span class="listing-badge">HERE TO HELP</span></div>
+            <div class="listing-info">
+              <div class="listing-meta"><span>LOCAL SERVICES</span><span>✳ 4.8</span></div>
+              <h3>The Neighbor Desk</h3>
+              <p>A friendly first stop for finding local support, answers, and connections.</p>
+              <span class="listing-location">⌖ &nbsp;Civic Square</span>
+            </div>
+          </article>
+        </div>
+        <p class="empty-state" id="empty-state" hidden>No listings match that search. Try another name or category.</p>
+        <p class="demo-note">Sample listings shown for demonstration.</p>
+      </section>
+
+      <section class="events-section" id="events" aria-labelledby="events-title">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow eyebrow-dark">Make a little time for good things</p>
+              <h2 id="events-title">Coming <span>together.</span></h2>
+            </div>
+            <a class="text-link" href="#resources">More ways to connect <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="event-grid">
+            <article class="event-card">
+              <div class="event-date"><span>JUN</span><strong>14</strong></div>
+              <div class="event-details"><span class="event-type">NEIGHBORHOOD · 9:00 AM</span><h3>Saturday Market Morning</h3><p>Meet local makers and pick up something fresh for the weekend.</p></div>
+              <span class="event-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="event-card">
+              <div class="event-date event-date-peach"><span>JUN</span><strong>18</strong></div>
+              <div class="event-details"><span class="event-type">ARTS &amp; CULTURE · 6:30 PM</span><h3>Art After Hours</h3><p>Pop into neighborhood studios and see what local artists are making.</p></div>
+              <span class="event-arrow" aria-hidden="true">↗</span>
+            </article>
+            <article class="event-card">
+              <div class="event-date event-date-green"><span>JUN</span><strong>21</strong></div>
+              <div class="event-details"><span class="event-type">COMMUNITY · 10:00 AM</span><h3>Garden Together Day</h3><p>Get your hands in the soil and help the community garden grow.</p></div>
+              <span class="event-arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+          <p class="demo-note">Sample events shown for demonstration.</p>
+        </div>
+      </section>
+
+      <section class="resources-section section-wrap" id="resources" aria-labelledby="resources-title">
+        <div class="resource-copy">
+          <p class="eyebrow eyebrow-dark">A good place to start</p>
+          <h2 id="resources-title">A little help<br>goes a <span>long way.</span></h2>
+          <p>Useful local information, gathered in one place. Because looking out for each other is what community is all about.</p>
+          <a class="button button-dark" href="mailto:hello@kpou.example">Get in touch <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="resource-list">
+          <a class="resource-item" href="mailto:hello@kpou.example?subject=Community%20support">
+            <span class="resource-icon resource-icon-lilac" aria-hidden="true">♡</span>
+            <span><strong>Community support</strong><small>Find local organizations and helping hands.</small></span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-item" href="mailto:hello@kpou.example?subject=Getting%20around">
+            <span class="resource-icon resource-icon-peach" aria-hidden="true">⌁</span>
+            <span><strong>Getting around</strong><small>Explore transit, walking, and local routes.</small></span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="resource-item" href="mailto:hello@kpou.example?subject=Add%20a%20listing">
+            <span class="resource-icon resource-icon-green" aria-hidden="true">✳</span>
+            <span><strong>Share a local find</strong><small>Help a neighbor discover something good.</small></span>
+            <span class="resource-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark" aria-hidden="true">K</span>
+        <span class="brand-name">KPOU<span class="brand-period">.</span></span>
+      </a>
+      <p>Your neighborhood, connected.</p>
+      <span class="footer-copy">Made with care for the people who make a place.</span>
+    </footer>
+  </body>
+</html>
