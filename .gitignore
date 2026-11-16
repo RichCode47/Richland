@@ -4,3 +4,5 @@ backend/generated/
 .env.*
 !.env.example
 npm-debug.log*
+public/
+.vercel/

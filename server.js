@@ -795,6 +795,45 @@ function createApp({ firestore, auth }) {
   return app;
 }
 
+function createPreviewApp() {
+  const app = express();
+  app.disable("x-powered-by");
+  app.use(helmet({ contentSecurityPolicy }));
+  app.use((_request, response, next) => {
+    response.set("Cache-Control", "no-store");
+    next();
+  });
+
+  app.get("/api/programs", (_request, response) => {
+    response.json({ programs: programs.map(({ slug }) => ({ ...toProgram(slug, {}), is_preview: true })) });
+  });
+  app.get("/api/programs/:slug", (request, response) => {
+    if (!programBySlug.has(request.params.slug)) {
+      response.status(404).json({ error: "Program not found." });
+      return;
+    }
+    response.json({ program: { ...toProgram(request.params.slug, {}), is_preview: true } });
+  });
+  app.get("/api/admission-periods", (_request, response) => {
+    response.json({ intakes: [] });
+  });
+  app.get("/api/social-settings", (_request, response) => {
+    response.json({ settings: publicSocialSettings() });
+  });
+  app.get("/api/health", (_request, response) => {
+    response.status(503).json({ status: "preview", database: "not_connected" });
+  });
+  app.use("/api", (_request, response) => {
+    response.status(503).json({
+      error: "This is a website preview. Online applications and account access are currently unavailable. Please contact admissions for assistance.",
+    });
+  });
+  app.use((_request, response) => {
+    response.status(404).json({ error: "Not found." });
+  });
+  return app;
+}
+
 function createFirebaseServices(environment = process.env) {
   if (!environment.FIREBASE_PROJECT_ID) {
     throw new Error("FIREBASE_PROJECT_ID is required. Copy .env.example and configure Firebase.");
@@ -812,7 +851,7 @@ function createFirebaseServices(environment = process.env) {
   return { app, auth: getAuth(app), firestore: getFirestore(app) };
 }
 
-if (require.main === module) {
+if (require.main === module && process.env.VERCEL !== "1") {
   let services;
   try {
     services = createFirebaseServices();
@@ -843,13 +882,19 @@ if (require.main === module) {
   }
 }
 
-module.exports = {
+const exportedApi = {
   authenticate,
   createApp,
+  createPreviewApp,
   createFirebaseServices,
+  publicFiles,
   requireRole,
   validateIntake,
   validateProgramUpdate,
   validateSocialSettings,
   publicSocialSettings,
 };
+
+module.exports = process.env.VERCEL === "1"
+  ? Object.assign(createPreviewApp(), exportedApi)
+  : exportedApi;
