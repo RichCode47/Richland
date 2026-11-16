@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#192746">
+    <meta name="description" content="KPOU administrator settings.">
+    <title>Administration | Kings and Priests Online University (KPOU)</title>
+    <link rel="icon" type="image/jpeg" href="/assets/kpou-logo.jpg">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="admin.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Kings and Priests Online University (KPOU) home">
+        <img class="brand-logo" src="assets/kpou-logo.jpg" alt="Kings and Priests Online University">
+        <span class="brand-name">Kings and Priests Online University (KPOU)</span>
+      </a>
+      <a class="header-link" href="/contact.html">Public contact page <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="admin-page section-wrap">
+      <p class="eyebrow eyebrow-dark">KPOU administration</p>
+      <h1>KPOU <span>administration.</span></h1>
+      <p class="admin-intro">Manage admissions, review applications, and maintain university information using an authorized administrator account.</p>
+      <p class="admin-status" id="admin-status" role="status" aria-live="polite">Checking Firebase authentication configuration...</p>
+
+      <section class="admin-card" id="admin-login-section" hidden>
+        <h2>Administrator sign in</h2>
+        <form id="admin-login-form">
+          <label for="admin-email">Email address</label>
+          <input id="admin-email" name="email" type="email" autocomplete="username" required>
+          <label for="admin-password">Password</label>
+          <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-dark" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <button class="filter-button admin-sign-out" id="admin-sign-out" type="button" hidden>Sign out</button>
+
+      <section class="admin-card" id="social-settings-panel" hidden>
+        <section class="application-review-panel" aria-labelledby="review-title">
+          <p class="eyebrow eyebrow-dark">Admissions desk</p>
+          <h2 id="review-title">Applicant review</h2>
+          <p class="admin-hint">Review the latest 100 applications. An acceptance letter is issued only when an administrator records and confirms an acceptance decision.</p>
+          <p class="form-status" id="review-status" role="status" aria-live="polite"></p>
+          <button class="filter-button" id="refresh-applications" type="button">Refresh applications</button>
+          <label class="form-field" for="review-application">Choose an application<select id="review-application"><option value="">No applications loaded</option></select></label>
+          <section class="review-detail" id="review-detail" hidden>
+            <span class="application-status-badge" id="review-current-status"></span>
+            <h3 id="review-applicant-name"></h3>
+            <dl class="review-facts" id="review-facts"></dl>
+            <p class="review-statement" id="review-statement"></p>
+            <form id="application-decision-form">
+              <label for="review-decision">Decision</label>
+              <select id="review-decision" name="status" required><option value="under_review">Under review</option><option value="accepted">Accept applicant</option><option value="rejected">Do not accept</option></select>
+              <label for="review-message">Message to the applicant (optional)</label>
+              <textarea id="review-message" name="message" rows="3" maxlength="2000"></textarea>
+              <label class="admin-checkbox" id="acceptance-confirmation-label" hidden><input id="acceptance-confirmation" name="confirmAcceptance" type="checkbox"><span>I confirm that KPOU has approved this applicant and may issue their acceptance letter.</span></label>
+              <button class="button button-dark" id="save-application-decision" type="submit">Save decision</button>
+            </form>
+            <p class="admin-hint" id="review-final-notice" hidden>This application has a final decision. Its issued letter and decision are preserved.</p>
+          </section>
+          <h2>Publish an intake</h2>
+          <p class="admin-hint">Use only intake dates and information confirmed by KPOU. A future intake must be marked open before applicants can submit the registration form.</p>
+          <form id="intake-settings-form">
+            <label for="intake-slug">Intake identifier</label><input id="intake-slug" name="slug" type="text" placeholder="january-2027" pattern="[a-z0-9]+(-[a-z0-9]+)*" maxlength="80" required>
+            <label for="intake-title-input">Intake title</label><input id="intake-title-input" name="title" type="text" maxlength="120" required>
+            <label for="intake-date">Start date</label><input id="intake-date" name="startDate" type="date" required>
+            <label for="intake-status-input">Publication status</label><select id="intake-status-input" name="status"><option value="draft">Draft</option><option value="open">Open for applications</option><option value="closed">Closed</option><option value="archived">Archived</option></select>
+            <button class="button button-dark" id="save-intake" type="submit">Save intake</button>
+          </form>
+        </section>
+
+        <h2>Academic program details</h2>
+        <form id="program-settings-form">
+          <label for="program-select">Program</label>
+          <select id="program-select" name="programSlug" required></select>
+          <label for="program-description-input">Program description</label>
+          <textarea id="program-description-input" name="description" rows="4" maxlength="5000"></textarea>
+          <label for="program-requirements-input">Admission requirements</label>
+          <textarea id="program-requirements-input" name="admissionRequirements" rows="4" maxlength="5000"></textarea>
+          <label for="program-duration-input">Duration</label>
+          <input id="program-duration-input" name="duration" type="text" maxlength="200">
+          <label for="program-tuition-input">Tuition fees</label>
+          <input id="program-tuition-input" name="tuitionFees" type="text" maxlength="200">
+          <p class="admin-hint">Only enter information confirmed by KPOU. Leave unknown duration and tuition blank.</p>
+          <button class="button button-dark" type="submit">Save program details</button>
+        </form>
+
+        <h2>Social media settings</h2>
+        <form id="social-settings-form">
+          <label for="whatsapp-number">WhatsApp contact number</label>
+          <select id="whatsapp-number" name="whatsappNumber">
+            <option value="">Not configured</option>
+            <option value="+260960902626">+260 960 902 626</option>
+            <option value="+260970782181">+260 970 782 181</option>
+          </select>
+
+          <label class="admin-checkbox">
+            <input id="whatsapp-verified" name="whatsappVerified" type="checkbox">
+            <span>I have confirmed that the selected number is WhatsApp-enabled.</span>
+          </label>
+
+          <label class="admin-checkbox">
+            <input id="whatsapp-enabled" name="whatsappEnabled" type="checkbox">
+            <span>Show the WhatsApp floating button and contact link.</span>
+          </label>
+
+          <label for="whatsapp-message">WhatsApp predefined message</label>
+          <textarea id="whatsapp-message" name="whatsappMessage" rows="4" maxlength="500" required></textarea>
+
+          <label for="facebook-page-url">Official Facebook page URL</label>
+          <input id="facebook-page-url" name="facebookPageUrl" type="url" inputmode="url" placeholder="https://www.facebook.com/your-verified-page">
+          <p class="admin-hint">Leave blank until the official KPOU page URL has been verified. Links are limited to facebook.com.</p>
+          <label class="admin-checkbox">
+            <input id="facebook-page-verified" name="facebookPageVerified" type="checkbox">
+            <span>I have confirmed that this is KPOU's official Facebook page.</span>
+          </label>
+
+          <label class="admin-checkbox">
+            <input id="social-buttons-visible" name="socialButtonsVisible" type="checkbox">
+            <span>Show the floating social media button.</span>
+          </label>
+
+          <label class="admin-checkbox">
+            <input id="contact-links-visible" name="contactLinksVisible" type="checkbox">
+            <span>Show configured social links on the homepage, program pages, and Contact Us page.</span>
+          </label>
+
+          <button class="button button-dark" type="submit">Save social settings</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-logo" src="assets/kpou-logo.jpg" alt="">
+        <span class="brand-name">Kings and Priests Online University (KPOU)</span>
+      </a>
+      <a href="/contact.html">Contact KPOU</a>
+    </footer>
+  </body>
+</html>

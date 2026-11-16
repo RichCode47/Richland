@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#192746">
+    <meta name="description" content="Register an application, check your admissions decision, and access an approved acceptance letter from Kings and Priests Online University (KPOU).">
+    <title>Admissions | Kings and Priests Online University (KPOU)</title>
+    <link rel="icon" type="image/jpeg" href="/assets/kpou-logo.jpg">
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/navbar.js"></script>
+    <script src="admissions.js" defer></script>
+    <script src="registration.js" defer></script>
+    <script src="social.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-navigation">
+      <nav class="site-navbar navbar lg:navbar-expand" aria-label="Main navigation">
+        <div class="container-fluid navbar-inner">
+          <a class="brand navbar-brand" href="/" aria-label="Kings and Priests Online University (KPOU) home">
+            <img class="brand-logo" src="assets/kpou-logo.jpg" alt="" width="58" height="58">
+            <span class="brand-name">Kings and Priests<br>Online University <span class="brand-abbreviation">KPOU</span></span>
+          </a>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Open navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end navigation-drawer" id="site-menu" tabindex="-1" aria-labelledby="site-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="site-menu-title">Explore KPOU</h2>
+              <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close navigation"></button>
+            </div>
+            <div class="drawer-body">
+              <div class="main-nav nav navbar-nav">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/#programs">Programs</a>
+                <a class="nav-link" href="/#graduation-gallery">Graduation</a>
+                <a class="nav-link" href="/admissions.html" aria-current="page">Admissions</a>
+                <a class="nav-link" href="/contact.html">Contact</a>
+              </div>
+              <a class="button button-dark nav-contact" href="tel:+260960902626">Talk to admissions <span aria-hidden="true">↗</span></a>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+    </header>
+
+    <main class="admissions-page section-wrap" id="main-content">
+      <p class="eyebrow eyebrow-dark">Admissions information</p>
+      <h1>Take your next <span>step.</span></h1>
+      <p class="admissions-page-intro">Choose your program, apply for an open intake, and follow your application through review. Accepted applicants can print their acceptance letter here.</p>
+      <div class="application-steps" aria-label="The application process">
+        <div><span>01</span><strong>Tell us about yourself</strong><p>Choose a program and an open intake.</p></div>
+        <div><span>02</span><strong>Follow your application</strong><p>Keep your reference and private access code.</p></div>
+        <div><span>03</span><strong>Receive your decision</strong><p>Your acceptance letter appears after approval.</p></div>
+      </div>
+
+      <section class="admissions-layout admissions-page-layout" aria-labelledby="intake-title">
+        <div>
+          <h2 id="intake-title">Intake periods</h2>
+          <p class="catalog-status" id="admissions-status" role="status" aria-live="polite">Loading intake information...</p>
+          <ul class="intake-list" id="admissions-intake-list"></ul>
+        </div>
+        <div>
+          <h2>Program of interest</h2>
+          <label for="admissions-program">Choose a KPOU program</label>
+          <select id="admissions-program" name="program" required>
+            <option value="">Loading programs...</option>
+          </select>
+          <p class="selected-program" id="selected-program" aria-live="polite">Select a program to view its published details.</p>
+          <a class="button button-dark admissions-program-link" id="program-detail-link" href="#" hidden>View program details</a>
+        </div>
+      </section>
+
+      <section class="application-panel" id="apply" aria-labelledby="application-title">
+        <div class="application-section-heading">
+          <div><p class="eyebrow eyebrow-dark">Begin your next chapter</p><h2 id="application-title">Applicant <span>registration.</span></h2></div>
+          <a class="text-link" href="#track-application">Already applied? Check your status →</a>
+        </div>
+        <p class="form-intro">Complete the fields below. Fields marked “optional” can be left blank. KPOU staff review every application before making a decision.</p>
+        <p class="application-notice" id="application-availability" role="status" aria-live="polite">Checking available programs and intakes...</p>
+        <form id="application-form">
+          <fieldset class="application-fields" id="application-fields" disabled>
+            <legend>Your details</legend>
+            <div class="application-form-grid">
+              <label class="form-field form-field-wide" for="applicant-name">Full name<input id="applicant-name" name="fullName" type="text" autocomplete="name" maxlength="160" required></label>
+              <label class="form-field" for="applicant-email">Email address<input id="applicant-email" name="email" type="email" autocomplete="email" maxlength="254" required></label>
+              <label class="form-field" for="applicant-phone">Contact telephone<input id="applicant-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="Include your country code" required></label>
+              <label class="form-field" for="applicant-country">Country of residence<input id="applicant-country" name="country" type="text" autocomplete="country-name" maxlength="100" required></label>
+              <label class="form-field" for="applicant-city">Town or city<input id="applicant-city" name="city" type="text" autocomplete="address-level2" maxlength="100" required></label>
+              <label class="form-field" for="application-program">Program<select id="application-program" name="programSlug" required><option value="">Loading programs...</option></select></label>
+              <label class="form-field" for="application-intake">Intake<select id="application-intake" name="intakeSlug" required><option value="">Loading intakes...</option></select></label>
+              <label class="form-field" for="applicant-qualification">Highest qualification<input id="applicant-qualification" name="highestQualification" type="text" maxlength="200" placeholder="Your most recent qualification" required></label>
+              <label class="form-field" for="applicant-institution">School or institution (optional)<input id="applicant-institution" name="institution" type="text" maxlength="200"></label>
+              <label class="form-field form-field-wide" for="applicant-statement">Tell us about your interest in the program (optional)<textarea id="applicant-statement" name="personalStatement" rows="4" maxlength="2000"></textarea></label>
+            </div>
+            <label class="application-declaration" for="application-consent"><input id="application-consent" name="consent" type="checkbox" required><span>I confirm that my details are correct and may be used by KPOU to process and contact me about this application.</span></label>
+          </fieldset>
+          <p class="form-status" id="application-submit-status" role="status" aria-live="polite"></p>
+          <button class="button button-dark form-submit" id="application-submit" type="submit" disabled>Loading intakes...</button>
+        </form>
+        <section class="application-receipt" id="application-receipt" aria-labelledby="receipt-title" hidden>
+          <p class="eyebrow eyebrow-dark">Your next chapter has started</p>
+          <h3 id="receipt-title">Application received.</h3>
+          <p>Save these details now. You need both to check your decision and access your letter. Keep the private code to yourself.</p>
+          <label class="form-field" for="receipt-reference">Application reference<input id="receipt-reference" type="text" readonly></label>
+          <label class="form-field" for="receipt-access-code">Private access code<input id="receipt-access-code" type="text" readonly autocomplete="off" spellcheck="false"></label>
+          <div class="contact-actions"><button class="button button-dark form-submit" id="download-tracking" type="button">Download tracking details</button><a class="button button-outline" href="#track-application">Check application status</a></div>
+        </section>
+      </section>
+
+      <section class="application-panel" id="track-application" aria-labelledby="tracking-title">
+        <p class="eyebrow eyebrow-dark">Keep in touch with your progress</p>
+        <h2 id="tracking-title">Your application <span>status.</span></h2>
+        <p class="form-intro">Enter the reference and private access code you received when applying. If you lose these details, contact admissions.</p>
+        <form class="application-tracking-form" id="application-tracking-form">
+          <label class="form-field" for="tracking-reference">Application reference<input id="tracking-reference" name="reference" type="text" placeholder="KPOU-…" maxlength="21" autocomplete="off" spellcheck="false" required></label>
+          <label class="form-field" for="tracking-access-code">Private access code<input id="tracking-access-code" name="accessCode" type="password" maxlength="43" autocomplete="off" spellcheck="false" required></label>
+          <button class="button button-dark form-submit" id="tracking-submit" type="submit">Check status</button>
+        </form>
+        <p class="form-status" id="tracking-status" role="status" aria-live="polite"></p>
+        <section class="application-result" id="application-result" aria-labelledby="result-title" hidden>
+          <span class="application-status-badge" id="result-status"></span>
+          <h3 id="result-title"></h3>
+          <p id="result-program"></p><p id="result-intake"></p><p id="result-reference"></p><p id="result-message"></p>
+          <div id="acceptance-actions" hidden><button class="button button-dark form-submit" id="print-acceptance" type="button">Print / save acceptance letter as PDF</button></div>
+        </section>
+        <article class="acceptance-letter" id="acceptance-letter" aria-labelledby="letter-title" hidden>
+          <header class="letter-heading"><img src="assets/kpou-logo.jpg" alt="KPOU logo" width="80" height="80"><div><p>Kings and Priests</p><strong>Online University</strong><span>Admissions Office</span></div></header>
+          <div class="letter-metadata"><p id="letter-date"></p><p>Reference: <strong id="letter-reference"></strong></p></div>
+          <h2 id="letter-title">Letter of acceptance</h2>
+          <p>Dear <strong id="letter-applicant"></strong>,</p>
+          <p>We are pleased to offer you admission to <strong id="letter-program"></strong> for <strong id="letter-intake"></strong> at Kings and Priests Online University.</p>
+          <p id="letter-message" hidden></p>
+          <p>Please contact the Admissions Office to confirm your enrolment and obtain the current registration steps, fee information, and program arrangements.</p>
+          <p>Keep this letter and quote your application reference in correspondence with the university. We look forward to welcoming you to the KPOU learning community.</p>
+          <div class="letter-signoff"><p>Yours sincerely,</p><strong>Admissions Office</strong><p>Kings and Priests Online University</p></div>
+          <footer class="letter-footer">Admissions enquiries: +260 960 902 626 · +260 970 782 181</footer>
+        </article>
+      </section>
+
+      <section class="admissions-contact-panel" aria-labelledby="admissions-contact-title">
+        <h2 id="admissions-contact-title">Contact admissions</h2>
+        <p>Call the university for information about future intake announcements and application steps.</p>
+        <div class="contact-actions">
+          <a class="button button-dark" href="tel:+260960902626">Call +260 960 902 626</a>
+          <a class="button button-outline" href="tel:+260970782181">Call +260 970 782 181</a>
+        </div>
+        <div class="social-contact-links" data-social-contact aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/">
+        <img class="brand-logo" src="assets/kpou-logo.jpg" alt="">
+        <span class="brand-name">Kings and Priests Online University (KPOU)</span>
+      </a>
+      <div class="footer-contacts" aria-label="Contact phone numbers">
+        <a href="tel:+260960902626">+260 960 902 626</a>
+        <a href="tel:+260970782181">+260 970 782 181</a>
+      </div>
+      <div class="social-contact-links footer-social-links" data-social-contact aria-live="polite"></div>
+    </footer>
+  </body>
+</html>

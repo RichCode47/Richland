@@ -1,54 +1,116 @@
 # Kings and Priests Online University (KPOU)
 
-KPOU is being developed as an online university platform. This repository
-currently contains a static, responsive website with client-side program
-discovery; it does not yet include university operations or backend services.
+The public website presents KPOU's ten-program academic catalogue, graduation
+gallery, historical intake information, and contact options. Program details,
+admission periods, and social media settings are served through Firebase.
 
-## Codebase audit
+## Local setup
 
-The inspected repository contains four files:
+Requirements: Node.js 20 or newer, a Firebase project with Authentication and
+Cloud Firestore enabled, and Firebase Admin credentials available through
+Application Default Credentials.
 
-- `index.html` — a single-page site with navigation, a hero, six illustrative
-  academic program cards, three sample learning events, and an admissions
-  preview.
-- `styles.css` — the page's visual styles, mobile breakpoints, and reduced-motion
-  handling.
-- `app.js` — client-side program search, credential-level filters, an empty state, and a
-  `/` keyboard shortcut to focus search.
-- `README.md` — project description.
+1. Install dependencies with `npm install`.
+2. Copy `.env.example` to `.env`. Set the Firebase project ID and the web app's
+   API key, Auth domain, and App ID. These web configuration values identify
+   the Firebase client; they are not service-account credentials.
+3. Configure server credentials using Application Default Credentials (for
+   local development, `gcloud auth application-default login`; in deployment,
+   use the hosting platform's service identity). Do not commit service-account
+   keys or place them in browser configuration.
+4. Deploy the restrictive Firestore rules with the Firebase CLI:
+   `firebase deploy --only firestore:rules`.
+5. Seed the canonical ten programs and archive the July 2026 intake with
+   `npm run seed`.
+6. Start the website with `npm start` and run its tests with `npm test`.
 
-### Existing behavior and issues
+The `academicPrograms`, `admissionPeriods`, and `siteSettings/social` Firestore
+documents are accessed through the server API. Direct client access is denied
+by Firestore rules. Administrator API requests require a Firebase ID token
+whose administrator role was assigned through a trusted Admin SDK identity.
+To assign a role, set `KPOU_USER_UID` and `KPOU_USER_ROLE` (`administrator`,
+`lecturer`, or `student`) in the local environment, then run `npm run set-role`.
 
-- Search and credential-level filters work together against hard-coded card
-  metadata.
-- The page is responsive and includes focus-visible styles and a reduced-motion
-  preference.
-- Programs and events are explicitly illustrative content, not official
-  university records or an active calendar.
-- The previous community-guide version had resource links pointing to a
-  reserved `.example` email domain; those nonfunctional links were removed in
-  the rebrand.
-- Event dates remain static and are not date-aware.
-- There is no build configuration, package manifest, or automated test suite.
+## Public navigation and heroes
 
-### Requested modules not present
+The public pages use the installed Bootstrap 6 alpha stylesheet and module
+bundle, served locally through two explicit `/vendor/bootstrap/` routes.
+The sticky navbar becomes a keyboard-accessible drawer on smaller screens.
+The homepage includes a graduation-photo hero, qualification shortcuts that
+filter the program catalogue, and an admissions hero linking to published
+intake information. Admission availability remains controlled by the API.
 
-There are no MINDSPRINT references or Firebase code/configuration in this
-checkout. It has no authentication, Firestore, role-based access control,
-admissions workflow, student or lecturer portal, administrator dashboard,
-learning management system, course materials, assignments, examinations,
-results, transcripts, student information system, or tuition management.
-There is no persisted application data to migrate in the inspected files.
+The graduation gallery uses a Bootstrap 6 carousel with nine supplied original
+photographs, previous/next buttons, slide indicators, keyboard and touch
+navigation, and a play/pause control. Photos fit within the frame without
+cropping. Autoplay advances every six seconds, stops after manual navigation,
+and starts paused when the visitor prefers reduced motion.
 
-## Implemented first step
+## Applicant registration and acceptance letters
 
-The public university homepage and academic program discovery are in place,
-retaining client-side search and filters. Admissions submission, portals,
-academic records, payments, and Firebase integration remain future modules and
-must be designed and tested before being presented as working services. No
-Firebase credentials or project configuration were found in this repository.
+Applicants register at `/admissions.html#apply` and receive a reference plus a
+private access code. Both are required to check status at
+`/admissions.html#track-application`. Downloadable tracking details are shown
+after a confirmed submission; the private code is not stored in browser
+storage, URLs, or plain text in Firestore. Keep it safe and contact admissions
+if it is lost. These details provide access to applicant information.
 
-## Run locally
+The active Firebase-backed server stores applications in the `applications`
+collection. Submission rechecks the published program and a future, open intake
+inside a Firestore transaction. Direct Firestore client access stays denied.
+Public submission and lookup requests have per-process rate limits; configure
+deployment-level abuse protection and trusted proxy handling for scaled hosting.
 
-Open `index.html` in a browser. The current static page needs no package install
-or build step.
+Authorized administrators use `/admin.html` to publish confirmed intake dates,
+review the latest 100 applications, and record under-review, acceptance, or
+rejection decisions. Acceptance requires explicit administrator confirmation.
+Final decisions and issued letter snapshots are preserved; repeated acceptance
+requests return the original letter rather than issuing a different one.
+
+Only accepted applicants receive a letter through their private status lookup.
+The letter uses the supplied KPOU logo, approved applicant/program/intake data,
+the issue date, and the Admissions Office designation. It has no invented fees,
+signature, enrolment deadline, or accreditation claims. Applicants can print it
+or choose Save as PDF in the browser print dialog. No emails are sent
+automatically. Live use requires configured Firebase services, administrator
+accounts, seeded programs, and an administrator-published future open intake.
+
+## PostgreSQL migration status
+
+The target backend is PostgreSQL with Prisma. The initial relational schema and
+SQL migration are in `backend/prisma/`. The reviewed initial migration has been
+applied to the local `kpou_dev` database. The public website and existing API
+still use Firebase during this staged migration; no Firebase project or data
+has been accessed or changed by the PostgreSQL work.
+
+Set `DATABASE_URL` to a local or staging database only when running database
+operations. Schema validation and client generation do not connect to a
+database; if `DATABASE_URL` is absent, Prisma CLI configuration uses only a
+local `kpou_dev` URL. Do not apply migrations to production without explicit
+approval.
+
+The versioned Express API is a separate process so PostgreSQL development does
+not interrupt the Firebase-backed site:
+
+1. Configure `DATABASE_URL` in the ignored local `.env` file.
+2. Generate the Prisma client with `npm run build`.
+3. Start the API with `npm run start:api` (default: `127.0.0.1:3001`).
+4. Check liveness at `/api/v1/health/live` and database readiness at
+   `/api/v1/health/ready`.
+5. Run API unit tests with `npm run test:api` and the read-only local database
+   connectivity check with `npm run test:db`. The database check runs only
+   against localhost `kpou_dev` and does not modify data.
+
+## Social media settings
+
+Open `/admin.html` and sign in with an authorized administrator account to
+configure the WhatsApp number/message and visibility, or update the Facebook
+destination. The Facebook profile supplied by KPOU and confirmed as official is
+published by default. WhatsApp links and the floating button remain hidden
+until an administrator confirms that the selected number is WhatsApp-enabled.
+No Facebook Page Plugin is enabled.
+
+WhatsApp links use the official `wa.me` click-to-chat format. On supported
+phones they may open the WhatsApp app; on desktop they open WhatsApp Web when
+available. Verify both configured numbers on real Android and iOS devices
+before enabling the feature.

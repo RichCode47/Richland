@@ -1,0 +1,6 @@
+unit: program-detail
+bindings:
+  - {type: route-declaration, name: "GET /program.html?slug=...", source_loc: "server.js:324", target: "program.html and program.js", must_appear_in_target: true, notes: "Slug is read from the URL query string."}
+  - {type: convention, name: "program-content IDs", source_loc: "program.html:1", target: "program.js DOM bindings", must_appear_in_target: true, notes: "Status/retry/details sections retain accessible states."}
+runtime_config:
+  - {key: "same-origin /api/programs/:slug", source_loc: "program.js:30", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Program detail DTO endpoint."}

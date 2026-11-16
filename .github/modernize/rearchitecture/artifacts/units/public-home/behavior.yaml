@@ -1,0 +1,34 @@
+unit: public-home
+side_effects:
+  - source_loc: "app.js:131"
+    effect: "Replaces the program cards and admissions program select from the API catalogue."
+    must_preserve: true
+  - source_loc: "app.js:160"
+    effect: "Replaces the intake list and admissions guidance from published intake data."
+    must_preserve: true
+branches:
+  - source_loc: "app.js:120"
+    condition: "Program catalogue request or response validation fails."
+    behavior: "Clear stale cards, show an unavailable message, and reveal retry."
+    must_preserve: true
+  - source_loc: "app.js:165"
+    condition: "One or more intake periods have open status."
+    behavior: "Show open-intake contact guidance; otherwise state that no future intake is open."
+    must_preserve: true
+  - source_loc: "app.js:19"
+    condition: "User changes search text or qualification filter."
+    behavior: "Filter rendered cards without changing source catalogue data."
+    must_preserve: true
+error_paths:
+  - source_loc: "app.js:142"
+    trigger: "Admission-period API fails."
+    outcome: "Clear intake list and tell the visitor to contact the university."
+    contract: "Public API failure is user-visible; no fabricated intake is shown."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "app.js:120"
+    scope: "Independent read-only catalogue and intake requests."
+    isolation: "No database transaction in the browser."
+    must_preserve: false

@@ -1,0 +1,31 @@
+unit: admissions-page
+branches:
+  - source_loc: "admissions.js:51"
+    condition: "Either program or intake request fails or either payload is invalid."
+    behavior: "Clear the selectable programs/intake list and show contact-oriented error guidance."
+    must_preserve: true
+  - source_loc: "admissions.js:39"
+    condition: "At least one returned intake is open."
+    behavior: "Tell visitors to contact KPOU for current application information."
+    must_preserve: true
+  - source_loc: "admissions.js:81"
+    condition: "Visitor selects a program."
+    behavior: "Show selected program and link to its dedicated detail page."
+    must_preserve: true
+  - source_loc: "admissions.html:1"
+    condition: "July 2026 intake is displayed."
+    behavior: "Describe that intake as historical and not open for applications."
+    must_preserve: true
+error_paths:
+  - source_loc: "admissions.js:69"
+    trigger: "Admissions data request or response validation fails."
+    outcome: "Show unavailable state, clear dependent UI, and direct visitor to contact KPOU."
+    contract: "No application is submitted from this page."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "admissions.js:51"
+    scope: "Parallel read-only program and intake requests."
+    isolation: "No database transaction in the browser."
+    must_preserve: false

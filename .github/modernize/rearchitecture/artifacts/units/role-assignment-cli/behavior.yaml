@@ -1,0 +1,23 @@
+unit: role-assignment-cli
+side_effects:
+  - source_loc: "scripts/set-user-role.js:17"
+    effect: "Merges a supported KPOU role into Firebase custom claims for the selected UID."
+    must_preserve: true
+branches:
+  - source_loc: "scripts/set-user-role.js:9"
+    condition: "UID missing or role is not administrator, lecturer, or student."
+    behavior: "Refuse to mutate identity and exit unsuccessfully."
+    must_preserve: true
+error_paths:
+  - source_loc: "scripts/set-user-role.js:24"
+    trigger: "Firebase user lookup or claim update fails."
+    outcome: "Report failure and set nonzero process exit status; always close Admin app."
+    contract: "CLI exits unsuccessfully."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "scripts/set-user-role.js:17"
+    scope: "Read existing user claims and replace with merged role claims."
+    isolation: "Firebase Auth user update."
+    must_preserve: true

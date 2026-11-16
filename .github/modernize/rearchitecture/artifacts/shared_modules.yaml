@@ -1,0 +1,57 @@
+modules:
+  - name: canonical-program-catalog
+    kind: utility
+    source_loc: "programs.js:1"
+    used_by_units: [http-service, program-seed-cli]
+    fields:
+      - {name: programs, type: "Array<ProgramDefinition>"}
+      - {name: programBySlug, type: "Map<string, ProgramDefinition>"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Single source for the ten public program slugs and displayed qualification names."
+  - name: social-contact-ui
+    kind: utility
+    source_loc: "social.js:1"
+    used_by_units: [public-home, program-detail, admissions-page, contact-page]
+    fields:
+      - {name: showSocialLinks, type: "Function"}
+      - {name: validFacebookUrl, type: "Function"}
+      - {name: createSocialLink, type: "Function"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Public pages share the same verification-aware social link renderer."
+  - name: shared-stylesheet
+    kind: utility
+    source_loc: "styles.css:1"
+    used_by_units: [public-home, program-detail, admissions-page, contact-page, admin-settings]
+    fields:
+      - {name: brand-and-layout-styles, type: "CSS"}
+      - {name: admin-page-styles, type: "CSS"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Shared responsive presentation; not coupled to Firebase."
+  - name: firebase-admin-bootstrap
+    kind: utility
+    source_loc: "server.js:778"
+    used_by_units: [http-service, program-seed-cli, role-assignment-cli]
+    fields:
+      - {name: createFirebaseServices, type: "Function"}
+      - {name: createApp, type: "Function"}
+    god_class: false
+    split_candidate: true
+    migration_strategy: split
+    notes: "Firebase initialization and HTTP application construction share server.js; split target persistence/bootstrap from route wiring."
+  - name: university-media
+    kind: utility
+    source_loc: "assets/kpou-logo.png:1"
+    used_by_units: [public-home, program-detail, admissions-page, contact-page, admin-settings]
+    fields:
+      - {name: kpou-logo.png, type: "image/png"}
+      - {name: graduation-photographs, type: "image/jpeg"}
+    god_class: false
+    split_candidate: false
+    migration_strategy: copy
+    notes: "Provided branding and graduation photographs are static media."

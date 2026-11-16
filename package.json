@@ -1,0 +1,35 @@
+{
+  "name": "kpou-platform",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kings and Priests Online University platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:api": "node backend/src/server.js",
+    "build": "npm run db:generate",
+    "db:generate": "prisma generate --schema backend/prisma/schema.prisma",
+    "db:validate": "prisma validate --schema backend/prisma/schema.prisma",
+    "test:api": "node --test backend/tests",
+    "test:db": "node --test backend/integration/database.integration.js",
+    "seed": "node scripts/seed-firebase.js",
+    "set-role": "node scripts/set-user-role.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "7.10.1",
+    "bootstrap": "^6.0.0-alpha.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "firebase-admin": "^14.5.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}

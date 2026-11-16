@@ -1,0 +1,7 @@
+unit: admissions-page
+bindings:
+  - {type: route-declaration, name: "GET /admissions.html", source_loc: "server.js:324", target: "admissions.html", must_appear_in_target: true, notes: "Static admissions information page."}
+  - {type: convention, name: "defer admissions.js and social.js", source_loc: "admissions.html:1", target: "program/intake selection and social contacts", must_appear_in_target: true, notes: "Scripts use stable DOM IDs and data attributes."}
+runtime_config:
+  - {key: "same-origin /api/programs", source_loc: "admissions.js:56", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Published program selector data."}
+  - {key: "same-origin /api/admission-periods", source_loc: "admissions.js:57", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Published intake calendar data."}

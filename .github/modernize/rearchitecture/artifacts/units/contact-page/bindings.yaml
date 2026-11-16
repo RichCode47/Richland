@@ -1,0 +1,6 @@
+unit: contact-page
+bindings:
+  - {type: route-declaration, name: "GET /contact.html", source_loc: "server.js:324", target: "contact.html", must_appear_in_target: true, notes: "Public contact page."}
+  - {type: convention, name: "data-social-contact", source_loc: "contact.html:1", target: "social.js contact renderer", must_appear_in_target: true, notes: "Only server-approved social links are rendered."}
+runtime_config:
+  - {key: "same-origin /api/social-settings", source_loc: "social.js:101", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Public verification-filtered social settings."}

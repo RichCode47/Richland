@@ -1,0 +1,7 @@
+unit: admin-settings
+bindings:
+  - {type: route-declaration, name: "GET /admin.html", source_loc: "server.js:324", target: "admin.html", must_appear_in_target: true, notes: "Administrator forms are client-rendered after authentication."}
+  - {type: convention, name: "Firebase Auth session observer", source_loc: "admin.js:181", target: "admin.js", must_appear_in_target: true, notes: "Target replaces browser Firebase Auth with server-managed sessions."}
+  - {type: route-declaration, name: "Bearer token on admin API calls", source_loc: "admin.js:39", target: "server.js authentication middleware", must_appear_in_target: true, notes: "Target changes to HttpOnly session cookie plus CSRF protection."}
+runtime_config:
+  - {key: "Firebase client config", source_loc: "admin.js:175", source: env, default_value: "none", must_appear_in_target: false, notes: "Target admin sign-in must not require Firebase settings."}

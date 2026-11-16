@@ -1,0 +1,67 @@
+user_intent:
+  raw_request: "Migrate the KPOU backend to Node.js, Express, PostgreSQL, Prisma and server-managed authentication; the final architecture must not depend on Firebase. Preserve working frontend behavior and do not access or modify production Firebase data without authorization."
+  inferred_acceptance:
+    - "The public catalogue, detail pages, admissions information, contacts, and confirmed social settings retain their observed behavior."
+    - "A PostgreSQL/Prisma backend and migrations replace Firebase-backed runtime services."
+    - "Server-managed authentication and role authorization replace Firebase Auth custom claims."
+    - "The Firebase data source remains untouched until an authorized, backed-up, validated migration is explicitly approved."
+  cleanup_required: true
+strategy: phased
+runtime_reachable:
+  - server.js
+  - index.html
+  - app.js
+  - program.html
+  - program.js
+  - admissions.html
+  - admissions.js
+  - contact.html
+  - admin.html
+  - admin.js
+  - social.js
+  - styles.css
+  - programs.js
+must_rewrite:
+  - path: server.js
+    reason: "Runtime API, authorization, configuration, and persistence are coupled to Firebase Admin and Firestore."
+  - path: admin.js
+    reason: "Administrator sign-in imports Firebase Web Auth and sends Firebase ID tokens."
+  - path: scripts/seed-firebase.js
+    reason: "Firebase-only data seeding must be replaced with a controlled Prisma seed/migration."
+  - path: scripts/set-user-role.js
+    reason: "Role assignment mutates Firebase custom claims and must use the target identity model."
+  - path: firebase.json
+    reason: "The deployment rules file configures Firestore, not the PostgreSQL target."
+  - path: firestore.rules
+    reason: "Client access rules are Firebase-specific and have no target runtime role."
+  - path: package.json
+    reason: "Firebase dependencies/scripts must be replaced only after PostgreSQL cutover validation."
+  - path: .env.example
+    reason: "Configuration must describe PostgreSQL and server-managed auth without Firebase credentials."
+  - path: test/app.test.js
+    reason: "API tests currently mock Firebase Auth/Firestore and must validate the Prisma/PostgreSQL contract."
+copy_as_is:
+  - path: index.html
+    reason: "Public branding and presentation can remain while API calls are adapted at cutover."
+  - path: program.html
+    reason: "Program-detail presentation is independent of the persistence provider."
+  - path: admissions.html
+    reason: "Historical intake presentation is independent of the persistence provider."
+  - path: contact.html
+    reason: "Static contact presentation is independent of the persistence provider."
+  - path: styles.css
+    reason: "Shared visual system has no Firebase coupling."
+  - path: programs.js
+    reason: "Canonical ten-program allowlist can be reused by the target seed/API."
+  - path: assets/
+    reason: "Supplied university logo and graduation photographs are content assets, not backend dependencies."
+  - path: social.js
+    reason: "Social rendering consumes an HTTP JSON contract and can remain if that contract is preserved."
+legacy_allowed_to_remain:
+  - path: Firebase source project and remote data
+    reason: "Keep it read-only and available for authorized export/rollback until target cutover is approved and verified."
+defer_cleanup:
+  - "Remove Firebase package dependencies, rules, configuration, and Firebase-specific tests after the PostgreSQL implementation and frontend cutover pass validation."
+  - "Do not delete, mutate, or export remote Firebase data without explicit authorization, verified backup, staging rehearsal, and rollback plan."
+full_rewrite_reason: null
+implementation_rule: "Migrate incrementally behind tested API contracts; keep the Firebase source read-only during the transition. Do not treat source_anchors as rewrite targets."

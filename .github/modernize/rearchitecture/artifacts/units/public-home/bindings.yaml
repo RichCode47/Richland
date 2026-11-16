@@ -1,0 +1,7 @@
+unit: public-home
+bindings:
+  - {type: route-declaration, name: "GET /", source_loc: "server.js:324", target: "index.html", must_appear_in_target: true, notes: "Express serves the branded homepage."}
+  - {type: convention, name: "defer app.js", source_loc: "index.html:1", target: "program and intake browser behavior", must_appear_in_target: true, notes: "The script binds by stable DOM IDs."}
+runtime_config:
+  - {key: "same-origin /api/programs", source_loc: "app.js:127", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Public catalogue JSON endpoint."}
+  - {key: "same-origin /api/admission-periods", source_loc: "app.js:157", source: code, default_value: "same-origin", must_appear_in_target: true, notes: "Public intake JSON endpoint."}

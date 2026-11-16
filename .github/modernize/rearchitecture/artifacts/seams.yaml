@@ -1,0 +1,46 @@
+seams:
+  - id: "server.js:70"
+    description: "Firebase identity and Firestore persistence are replaced while HTTP consumers and the remote source project are kept safe during transition."
+    source: declared
+    cut_between:
+      migrated_side: postgres_backend
+      frozen_side: firebase_project
+    protocol_shift:
+      from: "Firebase Auth ID token and Firestore document API"
+      to: "HttpOnly server session and PostgreSQL/Prisma"
+    frozen_side_rule: "The Firebase project and its remote records MUST NOT be changed, exported, or deleted without explicit user authorization, verified backup, and a tested rollback plan."
+    frozen_contract:
+      - method: "Read-only source of verified local Firestore shapes"
+        source_loc: "server.js:358"
+        semantics: "The visible source describes program, admission period, and social-settings documents; it does not prove which production records exist."
+        must_preserve: true
+    bridge_points:
+      - at: "Firebase-backed application data to authorized migration process"
+        from_form: "Firestore collections academicPrograms, admissionPeriods, siteSettings/social and Firebase Auth identities/claims"
+        to_form: "Prisma-managed relational rows; identity records are not imported without an approved identity migration plan"
+        mapping_rule: "Map each known collection to its corresponding target entity using source document ID as the stable migration key; preserve original values and timestamps where available; seed the canonical ten programs and archived July 2026 in staging. Do not infer missing user, application, course, grade, or payment records from source code."
+        edge_cases:
+          - "Unknown or malformed remote documents are quarantined for review; do not silently coerce or drop them."
+          - "Firebase Auth passwords are not exported or copied; users require a separately approved credential-reset/identity transition."
+        idempotency_retry: "Use source project + collection + document ID as a unique migration key; migration retries upsert only into staging and record per-document outcomes."
+        fallback: "On any staging count, constraint, or behavior mismatch, stop cutover and keep Firebase read-only and available."
+        must_preserve: true
+  - id: "app.js:127"
+    description: "The existing browser REST contract can remain available while its implementation moves from Firestore to Prisma."
+    source: inferred
+    cut_between:
+      migrated_side: postgres_backend
+      frozen_side: public_frontend
+    protocol_shift: null
+    frozen_side_rule: "Keep public page behavior and JSON response shapes stable during the initial backend replacement; only change browser URLs/contracts in a separately tested cutover."
+    bridge_points:
+      - at: "Express API route adapter"
+        from_form: "Existing /api/programs, /api/admission-periods, and /api/social-settings requests"
+        to_form: "Versioned /api/v1 controllers and services"
+        mapping_rule: "Implement the existing paths as thin compatibility adapters that call the same target service functions and serialize the current response shape; versioned endpoints use explicit DTOs and do not duplicate business logic."
+        edge_cases:
+          - "Preserve no-store behavior for dynamic catalogue/intake/social responses."
+          - "Keep the July 2026 intake archived and reject opening any past intake."
+        idempotency_retry: "Read operations are safe to retry; administrator writes require authenticated sessions, CSRF validation, and idempotent resource identifiers."
+        fallback: "If the target database is unavailable, return the established JSON error/status contract; never fall back to Firebase for writes."
+        must_preserve: true

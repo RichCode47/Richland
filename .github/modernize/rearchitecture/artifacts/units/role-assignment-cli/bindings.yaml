@@ -1,0 +1,6 @@
+unit: role-assignment-cli
+bindings:
+  - {type: convention, name: "npm run set-role", source_loc: "package.json:1", target: "scripts/set-user-role.js", must_appear_in_target: true, notes: "Target role administration must use a trusted server/CLI identity and relational RBAC."}
+runtime_config:
+  - {key: "KPOU_USER_UID", source_loc: "scripts/set-user-role.js:7", source: env, default_value: "none", must_appear_in_target: true, notes: "Target command identifies the user without exposing credentials."}
+  - {key: "KPOU_USER_ROLE", source_loc: "scripts/set-user-role.js:8", source: env, default_value: "none", must_appear_in_target: true, notes: "Restrict assignments to supported KPOU roles."}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#192746">
+    <meta name="description" content="Academic program details from Kings and Priests Online University (KPOU).">
+    <title>Academic Program | Kings and Priests Online University (KPOU)</title>
+    <link rel="icon" type="image/jpeg" href="/assets/kpou-logo.jpg">
+    <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/navbar.js"></script>
+    <script src="program.js" defer></script>
+    <script src="social.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-navigation">
+      <nav class="site-navbar navbar lg:navbar-expand" aria-label="Main navigation">
+        <div class="container-fluid navbar-inner">
+          <a class="brand navbar-brand" href="/" aria-label="Kings and Priests Online University (KPOU) home">
+            <img class="brand-logo" src="assets/kpou-logo.jpg" alt="" width="58" height="58">
+            <span class="brand-name">Kings and Priests<br>Online University <span class="brand-abbreviation">KPOU</span></span>
+          </a>
+          <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#site-menu" aria-controls="site-menu" aria-expanded="false" aria-label="Open navigation">
+            <span class="navbar-toggler-icon" aria-hidden="true"></span>
+          </button>
+          <dialog class="drawer drawer-end navigation-drawer" id="site-menu" tabindex="-1" aria-labelledby="site-menu-title">
+            <div class="drawer-header">
+              <h2 class="drawer-title" id="site-menu-title">Explore KPOU</h2>
+              <button class="btn-close" type="button" data-bs-dismiss="drawer" aria-label="Close navigation"></button>
+            </div>
+            <div class="drawer-body">
+              <div class="main-nav nav navbar-nav">
+                <a class="nav-link" href="/">Home</a>
+                <a class="nav-link" href="/#programs" aria-current="location">Programs</a>
+                <a class="nav-link" href="/#graduation-gallery">Graduation</a>
+                <a class="nav-link" href="/admissions.html">Admissions</a>
+                <a class="nav-link" href="/contact.html">Contact</a>
+              </div>
+              <a class="button button-dark nav-contact" href="tel:+260960902626">Talk to admissions <span aria-hidden="true">↗</span></a>
+            </div>
+          </dialog>
+        </div>
+      </nav>
+    </header>
+
+    <main class="program-page section-wrap" id="main-content">
+      <a class="program-back-link" href="/#programs">← All academic programs</a>
+      <p class="catalog-status" id="program-status" role="status" aria-live="polite">Loading program details...</p>
+      <button class="filter-button retry-button" id="program-retry" type="button" hidden>Retry loading details</button>
+      <article class="program-detail" id="program-content" hidden>
+        <p class="eyebrow eyebrow-dark">Academic program</p>
+        <p class="program-qualification" id="program-qualification"></p>
+        <h1 id="program-title"></h1>
+        <p class="program-description" id="program-description"></p>
+        <dl class="program-facts">
+          <div>
+            <dt>Admission requirements</dt>
+            <dd id="admission-requirements"></dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd id="program-duration"></dd>
+          </div>
+          <div>
+            <dt>Tuition fees</dt>
+            <dd id="program-tuition"></dd>
+          </div>
+        </dl>
+        <div class="program-contact">
+          <h2>Contact KPOU</h2>
+          <p>For program and future intake information, contact the university directly.</p>
+          <div class="contact-actions">
+            <a class="button button-dark" href="tel:+260960902626">Call +260 960 902 626</a>
+            <a class="button button-outline" href="tel:+260970782181">Call +260 970 782 181</a>
+          </div>
+          <div class="social-contact-links" data-social-contact aria-live="polite"></div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer" id="contact">
+      <a class="brand footer-brand" href="/#home">
+        <img class="brand-logo" src="assets/kpou-logo.jpg" alt="">
+        <span class="brand-name">Kings and Priests Online University (KPOU)</span>
+      </a>
+      <div class="footer-contacts" aria-label="Contact phone numbers">
+        <a href="tel:+260960902626">+260 960 902 626</a>
+        <a href="tel:+260970782181">+260 970 782 181</a>
+      </div>
+      <div class="social-contact-links footer-social-links" data-social-contact aria-live="polite"></div>
+    </footer>
+  </body>
+</html>

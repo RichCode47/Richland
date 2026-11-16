@@ -1,0 +1,129 @@
+contracts:
+  - name: public-program-list
+    unit: public-home
+    type: rest
+    stability: must_preserve
+    source_loc: "app.js:127"
+    contract:
+      method: "GET"
+      path: "/api/programs"
+      request: "none"
+      response: "{ programs: canonical program DTO[] }"
+      error: "503 JSON { error }"
+      auth: "public"
+    target_contract:
+      method: "GET /api/v1/programs -> { programs: ProgramDTO[] }"
+      notes: "Compatibility path may remain as adapter; preserve exactly ten canonical program identities and unpublished empty fields."
+    semantic_divergence: []
+  - name: public-program-detail
+    unit: program-detail
+    type: rest
+    stability: must_preserve
+    source_loc: "program.js:30"
+    contract:
+      method: "GET"
+      path: "/api/programs/:slug"
+      request: "canonical slug"
+      response: "{ program: ProgramDTO }"
+      error: "404 for unknown/missing program; 503 for provider failure"
+      auth: "public"
+    target_contract:
+      method: "GET /api/v1/programs/:slug -> { program: ProgramDTO }"
+      notes: "Keep fields name, credential level/name, description, requirements, duration, tuition fees."
+    semantic_divergence: []
+  - name: public-admission-periods
+    unit: admissions-page
+    type: rest
+    stability: must_preserve
+    source_loc: "admissions.js:56"
+    contract:
+      method: "GET"
+      path: "/api/admission-periods"
+      request: "none"
+      response: "{ intakes: [{ slug, title, start_date, status }] }"
+      error: "503 JSON { error }"
+      auth: "public"
+    target_contract:
+      method: "GET /api/v1/admission-periods -> { intakes: IntakeDTO[] }"
+      notes: "Draft intakes remain private; the July 2026 period remains archived."
+    semantic_divergence: []
+  - name: public-social-settings
+    unit: contact-page
+    type: rest
+    stability: must_preserve
+    source_loc: "social.js:101"
+    contract:
+      method: "GET"
+      path: "/api/social-settings"
+      request: "none"
+      response: "{ settings: public filtered social DTO }"
+      error: "503 JSON { error }"
+      auth: "public"
+    target_contract:
+      method: "GET /api/v1/settings/social -> { settings: PublicSocialSettings }"
+      notes: "Unverified contacts are omitted from public output; external URLs remain HTTPS Facebook URLs."
+    semantic_divergence: []
+  - name: administrator-program-settings
+    unit: admin-settings
+    type: rest
+    stability: may_change
+    source_loc: "admin.js:108"
+    contract:
+      method: "PUT"
+      path: "/api/admin/programs/:slug"
+      request: "description, admissionRequirements, duration, tuitionFees"
+      response: "{ program: ProgramDTO }"
+      error: "401 missing/invalid identity; 403 wrong role; 400 invalid fields; 404 unknown program; 503 provider failure"
+      auth: "Firebase ID token with administrator custom claim"
+    target_contract:
+      method: "PUT /api/v1/admin/programs/:slug with HttpOnly session and CSRF token"
+      notes: "Validate all fields; write actor/audit record; never fill institutional details with guesses."
+    semantic_divergence: []
+  - name: administrator-social-settings
+    unit: admin-settings
+    type: rest
+    stability: may_change
+    source_loc: "admin.js:39"
+    contract:
+      method: "GET, PUT"
+      path: "/api/admin/social-settings"
+      request: "PUT full validated social settings DTO"
+      response: "{ settings: SocialSettings }"
+      error: "401/403/400/503 JSON { error }"
+      auth: "Firebase ID token with administrator custom claim"
+    target_contract:
+      method: "GET, PUT /api/v1/admin/settings/social using a server session and CSRF token"
+      notes: "Retain verification gates and audit actor/timestamp."
+    semantic_divergence: []
+  - name: administrator-intake-settings
+    unit: admin-settings
+    type: rest
+    stability: may_change
+    source_loc: "server.js:721"
+    contract:
+      method: "PUT"
+      path: "/api/admin/admission-periods/:slug"
+      request: "{ title, startDate, status }"
+      response: "{ intake: { slug, title, start_date, status } }"
+      error: "400 invalid identifier/date/status or attempt to open past intake; 401/403/503"
+      auth: "Firebase ID token with administrator custom claim"
+    target_contract:
+      method: "PUT /api/v1/admin/admission-periods/:slug using a server session and CSRF token"
+      notes: "Preserve date/status validation and audit the administrator."
+    semantic_divergence: []
+  - name: static-site
+    unit: http-service
+    type: rest
+    stability: must_preserve
+    source_loc: "server.js:324"
+    contract:
+      method: "GET"
+      path: "/, /program.html, /admissions.html, /contact.html, /admin.html and static assets"
+      request: "none"
+      response: "HTML/CSS/JavaScript/media"
+      error: "404 JSON for unknown API route; static handler error otherwise"
+      auth: "public except administrator page content is gated by sign-in UI/API"
+    target_contract:
+      method: "GET existing public page and asset paths"
+      notes: "Retain existing static website and supplied imagery."
+    semantic_divergence: []

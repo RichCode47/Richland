@@ -1,0 +1,7 @@
+unit: admin-settings
+commit: false
+candidate_splits:
+  - id: "admin.js:103-157"
+    drivers: [concern_split, data_ownership_split]
+    rationale: "Program editorial settings and social-contact configuration have separate fields, validation, and lifecycle and can be independent admin forms."
+    source_slice: {file: admin.js, lines: [103, 157]}

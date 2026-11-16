@@ -1,0 +1,16 @@
+unit: contact-page
+branches: []
+side_effects: []
+error_paths:
+  - source_loc: "social.js:101"
+    trigger: "Public social-settings request fails."
+    outcome: "Do not publish unverified destinations; phone contacts remain available."
+    contract: "Dynamic public settings failure does not hide the two published telephone numbers."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "social.js:101"
+    scope: "Read-only social settings request."
+    isolation: "No database transaction in the browser."
+    must_preserve: false

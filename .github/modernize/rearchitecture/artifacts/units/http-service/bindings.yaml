@@ -1,0 +1,11 @@
+unit: http-service
+bindings:
+  - {type: di-registration, name: "Firebase Admin applicationDefault()", source_loc: "server.js:778", target: "createFirebaseServices", must_appear_in_target: false, notes: "Replaced by Prisma client and PostgreSQL pool."}
+  - {type: route-declaration, name: "Express static and /api routes", source_loc: "server.js:324", target: "createApp", must_appear_in_target: true, notes: "Preserve public paths; add versioned target API and compatibility adapters."}
+  - {type: filter, name: "Helmet CSP", source_loc: "server.js:323", target: "Express middleware", must_appear_in_target: true, notes: "Keep the security policy compatible with the new auth flow."}
+  - {type: filter, name: "JSON body parser, 32kb", source_loc: "server.js:324", target: "Express middleware", must_appear_in_target: true, notes: "Preserve bounded request bodies."}
+  - {type: filter, name: "authenticate(auth) and requireRole", source_loc: "server.js:70", target: "protected route handlers", must_appear_in_target: true, notes: "Replace Firebase token claims with database-backed sessions and roles."}
+runtime_config:
+  - {key: "FIREBASE_PROJECT_ID", source_loc: "server.js:778", source: env, default_value: "none", must_appear_in_target: false, notes: "Firebase-only."}
+  - {key: "PORT", source_loc: "server.js:813", source: env, default_value: "3000", must_appear_in_target: true, notes: "HTTP listen port."}
+  - {key: "FIREBASE_API_KEY/FIREBASE_AUTH_DOMAIN/FIREBASE_APP_ID", source_loc: "server.js:343", source: env, default_value: "none", must_appear_in_target: false, notes: "Browser Firebase auth config; remove after cutover."}

@@ -1,0 +1,54 @@
+unit: http-service
+side_effects:
+  - source_loc: "server.js:466"
+    effect: "Writes verified social settings plus update timestamp and actor."
+    must_preserve: true
+  - source_loc: "server.js:493"
+    effect: "Merges validated program fields into the canonical Firestore document."
+    must_preserve: true
+  - source_loc: "server.js:745"
+    effect: "Merges intake state with updater and timestamp."
+    must_preserve: true
+branches:
+  - source_loc: "server.js:70"
+    condition: "Bearer token absent, invalid, expired, or revoked."
+    behavior: "Return 401 JSON; do not invoke protected handlers."
+    must_preserve: true
+  - source_loc: "server.js:88"
+    condition: "Verified user role does not match required administrator role."
+    behavior: "Return 403 JSON."
+    must_preserve: true
+  - source_loc: "server.js:358"
+    condition: "Firestore contains extra unlisted program documents."
+    behavior: "Return only the ten canonical slugs from programs.js."
+    must_preserve: true
+  - source_loc: "server.js:401"
+    condition: "An intake is draft."
+    behavior: "Do not return it publicly; past intakes cannot be opened."
+    must_preserve: true
+  - source_loc: "server.js:243"
+    condition: "WhatsApp number or Facebook URL is not verified, or visibility is disabled."
+    behavior: "Filter the destination from the public social response."
+    must_preserve: true
+  - source_loc: "server.js:514"
+    condition: "An administrator manages a course or module."
+    behavior: "Require a known program/course and validate title, description, status and display order before writing."
+    must_preserve: true
+error_paths:
+  - source_loc: "server.js:335"
+    trigger: "Firestore health check fails."
+    outcome: "Return 503 unavailable status without provider details."
+    contract: "GET /api/health -> 503 JSON."
+    must_preserve: true
+  - source_loc: "server.js:297"
+    trigger: "A Firestore read/write fails."
+    outcome: "Log server-side and return a fixed JSON service-unavailable message."
+    contract: "503 JSON { error }."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "server.js:493"
+    scope: "Individual administrator document merges; no transaction."
+    isolation: "Firestore document write semantics."
+    must_preserve: true

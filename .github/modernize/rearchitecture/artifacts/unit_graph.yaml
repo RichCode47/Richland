@@ -1,0 +1,107 @@
+units:
+  - name: public-home
+    trigger: page
+    trigger_detail: "GET / (index.html), including program filtering and admission-period preview"
+    source_anchors:
+      - {path: index.html, line: 1}
+      - {path: app.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "GET /api/programs and GET /api/admission-periods"}
+    shared_refs:
+      - {module: social-contact-ui, used_fields: [showSocialLinks]}
+      - {module: shared-stylesheet, used_fields: [brand-and-layout-styles]}
+      - {module: university-media, used_fields: [kpou-logo.png, graduation-photographs]}
+  - name: program-detail
+    trigger: page
+    trigger_detail: "GET /program.html?slug=<canonical-program-slug>"
+    source_anchors:
+      - {path: program.html, line: 1}
+      - {path: program.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "GET /api/programs/:slug"}
+    shared_refs:
+      - {module: social-contact-ui, used_fields: [showSocialLinks]}
+      - {module: shared-stylesheet, used_fields: [brand-and-layout-styles]}
+      - {module: university-media, used_fields: [kpou-logo.png]}
+  - name: admissions-page
+    trigger: page
+    trigger_detail: "GET /admissions.html"
+    source_anchors:
+      - {path: admissions.html, line: 1}
+      - {path: admissions.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "GET /api/programs and GET /api/admission-periods"}
+    shared_refs:
+      - {module: social-contact-ui, used_fields: [showSocialLinks]}
+      - {module: shared-stylesheet, used_fields: [brand-and-layout-styles]}
+      - {module: university-media, used_fields: [kpou-logo.png]}
+  - name: contact-page
+    trigger: page
+    trigger_detail: "GET /contact.html"
+    source_anchors:
+      - {path: contact.html, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "GET /api/social-settings"}
+    shared_refs:
+      - {module: social-contact-ui, used_fields: [showSocialLinks]}
+      - {module: shared-stylesheet, used_fields: [brand-and-layout-styles]}
+      - {module: university-media, used_fields: [kpou-logo.png]}
+  - name: admin-settings
+    trigger: page
+    trigger_detail: "GET /admin.html; administrator authentication and settings forms"
+    source_anchors:
+      - {path: admin.html, line: 1}
+      - {path: admin.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints:
+      - {target: "Firebase Auth observer", mechanism: convention, source_loc: "admin.js:181"}
+    depends_on:
+      - {unit: http-service, via: "GET/PUT /api/admin/social-settings and PUT /api/admin/programs/:slug"}
+    shared_refs:
+      - {module: shared-stylesheet, used_fields: [brand-and-layout-styles, admin-page-styles]}
+      - {module: university-media, used_fields: [kpou-logo.png]}
+  - name: http-service
+    trigger: api
+    trigger_detail: "Express process serving static files and /api/* endpoints"
+    source_anchors:
+      - {path: server.js, line: 312}
+    exported_signature:
+      - {method: "createApp({firestore, auth}) -> Express", source_loc: "server.js:312", stability: must_preserve}
+      - {method: "createFirebaseServices(environment) -> {app, auth, firestore}", source_loc: "server.js:778", stability: may_change}
+    dynamic_entrypoints:
+      - {target: "Express route handlers", mechanism: convention, source_loc: "server.js:324"}
+    depends_on: []
+    shared_refs:
+      - {module: canonical-program-catalog, used_fields: [programs, programBySlug]}
+      - {module: firebase-admin-bootstrap, used_fields: [createApp, createFirebaseServices]}
+  - name: program-seed-cli
+    trigger: cli
+    trigger_detail: "npm run seed -> scripts/seed-firebase.js"
+    source_anchors:
+      - {path: scripts/seed-firebase.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "shared Firebase Admin initialization"}
+    shared_refs:
+      - {module: canonical-program-catalog, used_fields: [programs]}
+      - {module: firebase-admin-bootstrap, used_fields: [createFirebaseServices]}
+  - name: role-assignment-cli
+    trigger: cli
+    trigger_detail: "npm run set-role -> scripts/set-user-role.js"
+    source_anchors:
+      - {path: scripts/set-user-role.js, line: 1}
+    exported_signature: []
+    dynamic_entrypoints: []
+    depends_on:
+      - {unit: http-service, via: "shared Firebase Admin initialization"}
+    shared_refs:
+      - {module: firebase-admin-bootstrap, used_fields: [createFirebaseServices]}

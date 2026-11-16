@@ -1,0 +1,34 @@
+unit: admin-settings
+side_effects:
+  - source_loc: "admin.js:108"
+    effect: "Saves administrator-edited program description, requirements, duration, and tuition through the protected API."
+    must_preserve: true
+  - source_loc: "admin.js:142"
+    effect: "Saves administrator-managed WhatsApp/Facebook verification and visibility settings."
+    must_preserve: true
+branches:
+  - source_loc: "admin.js:175"
+    condition: "Firebase web client configuration is missing or invalid."
+    behavior: "Hide login and show explicit authentication-unavailable status."
+    must_preserve: true
+  - source_loc: "admin.js:181"
+    condition: "A user session exists."
+    behavior: "Load admin settings and program choices; the server rejects users without administrator role."
+    must_preserve: true
+  - source_loc: "admin.js:130"
+    condition: "Email/password sign-in fails."
+    behavior: "Log the error and show a credential/access message."
+    must_preserve: true
+error_paths:
+  - source_loc: "admin.js:93"
+    trigger: "Program details or administrator settings request fails."
+    outcome: "Hide the settings panel as needed and display the API error."
+    contract: "Unauthorized requests return 401; wrong role returns 403."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "admin.js:103"
+    scope: "One program settings update; server records update actor and timestamp."
+    isolation: "Firestore document merge; no transaction is present."
+    must_preserve: true

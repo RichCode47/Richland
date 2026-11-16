@@ -1,0 +1,43 @@
+flows:
+  - name: administrator-id-token
+    medium: http-header
+    key: "Authorization: Bearer <Firebase ID token>"
+    writer:
+      unit: admin-settings
+      source_loc: "admin.js:39"
+    reader:
+      unit: http-service
+      source_loc: "server.js:70"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "After cutover, verify an authenticated administrator session can load and save settings while a student and anonymous client are denied."
+    notes: "The target must replace this browser Firebase token with a server-managed session cookie and matching CSRF protections."
+  - name: role-claim
+    medium: jwt-claim
+    key: "role"
+    writer:
+      unit: role-assignment-cli
+      source_loc: "scripts/set-user-role.js:17"
+    reader:
+      unit: http-service
+      source_loc: "server.js:88"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Verify administrator, lecturer, and student role restrictions against the target role/session tables."
+    notes: "Firebase custom claims are the only current role source; the target needs relational role assignment."
+  - name: social-settings-publication
+    medium: database
+    key: "siteSettings/social"
+    writer:
+      unit: http-service
+      source_loc: "server.js:449"
+    reader:
+      unit: public-home
+      source_loc: "social.js:101"
+    pairing: matched
+    must_preserve: true
+    must_confirm: null
+    verification_hint: "Verify unconfirmed WhatsApp numbers and unverified Facebook destinations remain hidden after migration."
+    notes: "The server filters unverified destinations before returning the public payload."

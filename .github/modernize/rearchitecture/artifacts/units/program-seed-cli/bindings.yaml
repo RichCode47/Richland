@@ -1,0 +1,5 @@
+unit: program-seed-cli
+bindings:
+  - {type: convention, name: "npm run seed", source_loc: "package.json:1", target: "scripts/seed-firebase.js", must_appear_in_target: true, notes: "Replace Firebase seeding with a Prisma seed/migration command after schema setup."}
+runtime_config:
+  - {key: "FIREBASE_PROJECT_ID and ADC", source_loc: "server.js:778", source: env, default_value: "none", must_appear_in_target: false, notes: "Target seed must use explicit target database configuration."}

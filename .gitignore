@@ -1,0 +1,6 @@
+node_modules/
+backend/generated/
+.env
+.env.*
+!.env.example
+npm-debug.log*

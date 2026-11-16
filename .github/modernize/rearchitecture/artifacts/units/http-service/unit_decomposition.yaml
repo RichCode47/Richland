@@ -1,0 +1,7 @@
+unit: http-service
+commit: false
+candidate_splits:
+  - id: "server.js:312-760"
+    drivers: [concern_split, data_ownership_split, change_cadence_split]
+    rationale: "One Express application currently combines static delivery, program/intake/social APIs, auth, validation and Firebase persistence; these concerns change and require separate contracts."
+    source_slice: {file: server.js, lines: [312, 760]}

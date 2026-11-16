@@ -1,0 +1,27 @@
+unit: program-detail
+branches:
+  - source_loc: "program.js:11"
+    condition: "No program slug is present."
+    behavior: "Ask the visitor to choose a program from the catalogue."
+    must_preserve: true
+  - source_loc: "program.js:34"
+    condition: "Program fields contain no administrator-published description, requirements, duration, or fees."
+    behavior: "Render an explicit unpublished state rather than inventing academic data."
+    must_preserve: true
+  - source_loc: "program.js:19"
+    condition: "The requested slug is unknown or the request/response fails validation."
+    behavior: "Keep details hidden, show a contact-oriented error, and reveal retry."
+    must_preserve: true
+error_paths:
+  - source_loc: "program.js:45"
+    trigger: "Program request fails or DTO is malformed."
+    outcome: "Log the failure, show an unavailable message, and allow retry."
+    contract: "GET /api/programs/:slug returns 404 for unknown program and 503 for provider failure."
+    must_preserve: true
+concurrency:
+  model: async
+  tx_boundary:
+    source_loc: "program.js:19"
+    scope: "One read-only program request."
+    isolation: "No database transaction in the browser."
+    must_preserve: false
