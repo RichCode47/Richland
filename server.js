@@ -895,6 +895,4 @@ const exportedApi = {
   publicSocialSettings,
 };
 
-module.exports = process.env.VERCEL === "1"
-  ? Object.assign(createPreviewApp(), exportedApi)
-  : exportedApi;
+module.exports = exportedApi;

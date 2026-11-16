@@ -1,9 +1,9 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const { createPreviewApp } = require("../server");
+const previewApp = require("../api/index");
 const { createTestFetch } = require("../test-support/http-client");
 
-const fetch = createTestFetch(createPreviewApp());
+const fetch = createTestFetch(previewApp);
 
 test("preview publishes the source catalog and confirmed social settings", async () => {
   const catalog = await fetch("/api/programs");

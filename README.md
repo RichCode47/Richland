@@ -48,7 +48,8 @@ generated `public/` directory contains only the explicitly published website
 files, original assets, and Bootstrap distribution files. All preview pages
 display an availability notice.
 
-The Vercel entry point exports a read-only Express preview app. It presents the
+The `api/index.js` entry point exports a read-only Express preview app, while
+Vercel serves the explicit `public/` output directory as static files. It presents the
 ten programs defined in source and the confirmed social contact settings.
 Applications, private status lookups, sign-in, and administrator actions return
 an unavailable response. No admission intake is opened. Database readiness
