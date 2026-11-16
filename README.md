@@ -31,6 +31,16 @@ whose administrator role was assigned through a trusted Admin SDK identity.
 To assign a role, set `KPOU_USER_UID` and `KPOU_USER_ROLE` (`administrator`,
 `lecturer`, or `student`) in the local environment, then run `npm run set-role`.
 
+## Running tests
+
+Run `npm test` for the full suite or `npm run test:api` for the versioned API
+checks. HTTP tests send requests through Node's HTTP parser and the real Express
+middleware and routes using in-memory streams. They run without opening a local
+network port and require no additional testing dependencies.
+
+The application tests use database and authentication fixtures. The separate
+`npm run test:db` command checks connectivity to the local `kpou_dev` database.
+
 ## Public navigation and heroes
 
 The public pages use the installed Bootstrap 6 alpha stylesheet and module

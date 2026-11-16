@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict");
-const { after, before, test } = require("node:test");
+const { test } = require("node:test");
+const { createTestFetch } = require("../test-support/http-client");
 const { createApp } = require("../server");
 const { programs } = require("../programs");
 
@@ -26,8 +27,7 @@ const courseData = new Map();
 const moduleData = new Map();
 
 let databaseUnavailable = false;
-let server;
-let baseUrl;
+const baseUrl = "http://kpou.test";
 
 function documentSnapshot(collectionName, id) {
   const collectionData = collectionDataFor(collectionName);
@@ -99,20 +99,7 @@ const auth = {
   },
 };
 
-before(async () => {
-  server = createApp({ firestore, auth }).listen(0, "127.0.0.1");
-  await new Promise((resolve, reject) => {
-    server.once("listening", resolve);
-    server.once("error", reject);
-  });
-  baseUrl = `http://127.0.0.1:${server.address().port}`;
-});
-
-after(async () => {
-  await new Promise((resolve, reject) => {
-    server.close((error) => error ? reject(error) : resolve());
-  });
-});
+const fetch = createTestFetch(createApp({ firestore, auth }));
 
 test("serves the KPOU homepage with a restrictive security policy", async () => {
   const response = await fetch(baseUrl);

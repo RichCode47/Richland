@@ -1,13 +1,13 @@
 "use strict";
 
 const assert = require("node:assert/strict");
-const { after, before, test } = require("node:test");
+const { test } = require("node:test");
+const { createTestFetch } = require("../../test-support/http-client");
 const { requireJsonObject, validateRequest } = require("../src/middleware/request-validation");
 const { createApiApp } = require("../src/app");
 
 let databaseUnavailable = false;
-let server;
-let baseUrl;
+const baseUrl = "http://kpou.test";
 const logs = [];
 
 const prisma = {
@@ -24,20 +24,7 @@ const logger = {
   },
 };
 
-before(async () => {
-  server = createApiApp({ prisma, logger }).listen(0, "127.0.0.1");
-  await new Promise((resolve, reject) => {
-    server.once("listening", resolve);
-    server.once("error", reject);
-  });
-  baseUrl = `http://127.0.0.1:${server.address().port}`;
-});
-
-after(async () => {
-  await new Promise((resolve, reject) => {
-    server.close((error) => error ? reject(error) : resolve());
-  });
-});
+const fetch = createTestFetch(createApiApp({ prisma, logger }));
 
 test("liveness endpoint does not depend on PostgreSQL", async () => {
   databaseUnavailable = true;

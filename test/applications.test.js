@@ -1,6 +1,7 @@
 const assert = require("node:assert/strict");
 const { createHash } = require("node:crypto");
 const { test } = require("node:test");
+const { createTestFetch } = require("../test-support/http-client");
 const { createApp } = require("../server");
 const { programs } = require("../programs");
 
@@ -95,9 +96,8 @@ async function withApplicationApp(callback) {
       throw new Error("Invalid test identity");
     },
   };
-  const server = createApp({ firestore: fixture.firestore, auth }).listen(0, "127.0.0.1");
-  await new Promise((resolve) => server.once("listening", resolve));
-  const baseUrl = `http://127.0.0.1:${server.address().port}`;
+  const fetch = createTestFetch(createApp({ firestore: fixture.firestore, auth }));
+  const baseUrl = "http://kpou.test";
   async function request(route, body, token, method = body ? "POST" : "GET") {
     const response = await fetch(`${baseUrl}${route}`, {
       method,
@@ -106,12 +106,7 @@ async function withApplicationApp(callback) {
     });
     return { status: response.status, headers: response.headers, body: await response.json() };
   }
-  try {
-    await callback({ ...fixture, request });
-  } finally {
-    server.closeAllConnections();
-    await new Promise((resolve) => server.close(resolve));
-  }
+  await callback({ ...fixture, request });
 }
 
 test("registers an applicant and stores only a hash of their private tracking code", async () => {
