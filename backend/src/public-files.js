@@ -16,6 +16,7 @@ module.exports = { publicFiles: {
   "/applications-admin.js": "applications-admin.js",
   "/contact.html": "contact.html",
   "/social.js": "social.js",
+  "/icons.js": "icons.js",
   "/admin.html": "admin.html",
   "/admin.js": "admin.js",
   "/account.html": "account.html",

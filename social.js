@@ -1,6 +1,6 @@
 const socialContactAreas = [...document.querySelectorAll("[data-social-contact]")];
-const whatsappIconUrl = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/svgs/brands/whatsapp.svg";
-const facebookIconUrl = "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/svgs/brands/facebook.svg";
+const whatsappIconUrl = "/assets/icons/social/whatsapp.png";
+const facebookIconUrl = "/assets/icons/social/facebook.png";
 
 function createSocialLink({ href, iconUrl, label, network, external = true }) {
   const link = document.createElement("a");

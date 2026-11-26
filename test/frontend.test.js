@@ -488,11 +488,11 @@ test("adds verified WhatsApp click-to-chat and safe Facebook links", async () =>
   assert.match(whatsappLink.href, /^https:\/\/wa\.me\/260960902626\?text=Hello%2C%20KPOU$/);
   assert.equal(whatsappLink.target, "_blank");
   assert.equal(whatsappLink.rel, "noopener noreferrer");
-  assert.match(whatsappLink.children[0].src, /cdnjs\.cloudflare\.com\/.*\/whatsapp\.svg$/);
+    assert.equal(whatsappLink.children[0].src, "/assets/icons/social/whatsapp.png");
   assert.equal(facebookLink.href, "https://www.facebook.com/KPOU.Official");
   assert.equal(facebookLink.target, "_blank");
   assert.equal(facebookLink.rel, "noopener noreferrer");
-  assert.match(facebookLink.children[0].src, /cdnjs\.cloudflare\.com\/.*\/facebook\.svg$/);
+    assert.equal(facebookLink.children[0].src, "/assets/icons/social/facebook.png");
   assert.match(floatingButton.className, /whatsapp-floating/);
   assert.match(floatingButton.attributes["aria-label"], /\+260 960 902 626/);
 });

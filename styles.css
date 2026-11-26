@@ -526,3 +526,28 @@ h2 span { color: var(--orange); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
+
+/* Local, decorative interface and social icons. */
+.kpou-icon{display:inline-block;width:1.05em;height:1.05em;flex:0 0 1.05em;margin-inline-end:.4em;vertical-align:-.13em;background:currentColor;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat;pointer-events:none}
+.kpou-icon-home{-webkit-mask-image:url("/assets/icons/ui/home.svg");mask-image:url("/assets/icons/ui/home.svg")}
+.kpou-icon-book{-webkit-mask-image:url("/assets/icons/ui/book.svg");mask-image:url("/assets/icons/ui/book.svg")}
+.kpou-icon-bell{-webkit-mask-image:url("/assets/icons/ui/bell.svg");mask-image:url("/assets/icons/ui/bell.svg")}
+.kpou-icon-grid{-webkit-mask-image:url("/assets/icons/ui/grid.svg");mask-image:url("/assets/icons/ui/grid.svg")}
+.kpou-icon-user{-webkit-mask-image:url("/assets/icons/ui/user.svg");mask-image:url("/assets/icons/ui/user.svg")}
+.kpou-icon-login{-webkit-mask-image:url("/assets/icons/ui/login.svg");mask-image:url("/assets/icons/ui/login.svg")}
+.kpou-icon-logout{-webkit-mask-image:url("/assets/icons/ui/logout.svg");mask-image:url("/assets/icons/ui/logout.svg")}
+.kpou-icon-file{-webkit-mask-image:url("/assets/icons/ui/file.svg");mask-image:url("/assets/icons/ui/file.svg")}
+.kpou-icon-phone{-webkit-mask-image:url("/assets/icons/ui/phone.svg");mask-image:url("/assets/icons/ui/phone.svg")}
+.kpou-icon-mail{-webkit-mask-image:url("/assets/icons/ui/mail.svg");mask-image:url("/assets/icons/ui/mail.svg")}
+.kpou-icon-plus{-webkit-mask-image:url("/assets/icons/ui/plus.svg");mask-image:url("/assets/icons/ui/plus.svg")}
+.kpou-icon-check{-webkit-mask-image:url("/assets/icons/ui/check.svg");mask-image:url("/assets/icons/ui/check.svg")}
+.kpou-icon-edit{-webkit-mask-image:url("/assets/icons/ui/edit.svg");mask-image:url("/assets/icons/ui/edit.svg")}
+.kpou-icon-trash{-webkit-mask-image:url("/assets/icons/ui/trash.svg");mask-image:url("/assets/icons/ui/trash.svg")}
+.kpou-icon-refresh{-webkit-mask-image:url("/assets/icons/ui/refresh.svg");mask-image:url("/assets/icons/ui/refresh.svg")}
+.kpou-icon-printer{-webkit-mask-image:url("/assets/icons/ui/printer.svg");mask-image:url("/assets/icons/ui/printer.svg")}
+.kpou-icon-download{-webkit-mask-image:url("/assets/icons/ui/download.svg");mask-image:url("/assets/icons/ui/download.svg")}
+.kpou-icon-search{-webkit-mask-image:url("/assets/icons/ui/search.svg");mask-image:url("/assets/icons/ui/search.svg")}
+.kpou-icon-send{-webkit-mask-image:url("/assets/icons/ui/send.svg");mask-image:url("/assets/icons/ui/send.svg")}
+.kpou-icon-calendar{-webkit-mask-image:url("/assets/icons/ui/calendar.svg");mask-image:url("/assets/icons/ui/calendar.svg")}
+.social-contact-link img,.whatsapp-floating img{border-radius:50%;background:#fff;object-fit:contain}
+.site-footer{flex-wrap:wrap}.icon-attribution{flex-basis:100%;font-size:10px;text-align:center;opacity:.75;margin-top:12px}.icon-attribution a{text-decoration:underline}

@@ -200,3 +200,12 @@ and package-lock.json. No Firebase project was accessed or altered. Any external
 Firebase records/accounts have not been imported into PostgreSQL.
 
 See REPAIR_REPORT.md for findings, file inventory, evidence and acceptance status.
+
+## Local icons
+
+Facebook and WhatsApp use local PNG assets extracted from the supplied Vecteezy
+sheet. All 18 colour platform icons and the original license PDF are retained
+under assets/icons/social. Visible footer attribution is included. Additional
+platforms are not linked until KPOU supplies confirmed destinations.
+Decorative, colour-inheriting SVG interface icons enhance navigation and account
+actions without changing labels or introducing a runtime dependency.
