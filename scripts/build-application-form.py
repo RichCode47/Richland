@@ -37,7 +37,7 @@ def paragraph(text, x, top, width=CONTENT, fmt=style):
 def header(title, number):
     c.setFillColor(NAVY); c.rect(0, H-117, W, 117, fill=1, stroke=0)
     c.setFillColor(colors.white); c.roundRect(M-4, H-94, 69, 69, 7, fill=1, stroke=0)
-    c.drawImage(str(ROOT/"assets/kpou-logo.png"), M, H-90, 61, 61, preserveAspectRatio=True, anchor="c", mask="auto")
+    c.drawImage(str(ROOT/"assets/kpou-logo.jpg"), M, H-90, 61, 61, preserveAspectRatio=True, anchor="c", mask="auto")
     c.setFillColor(colors.white); c.setFont("Helvetica-Bold", 16)
     c.drawString(123, H-43, "KINGS & PRIESTS")
     c.setFont("Helvetica-Bold", 12); c.drawString(123, H-62, "ONLINE UNIVERSITY")
