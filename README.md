@@ -209,3 +209,12 @@ under assets/icons/social. Visible footer attribution is included. Additional
 platforms are not linked until KPOU supplies confirmed destinations.
 Decorative, colour-inheriting SVG interface icons enhance navigation and account
 actions without changing labels or introducing a runtime dependency.
+
+## Downloadable application booklet
+
+assets/downloads/KPOU_Application_Form.pdf contains a confirmed programme overview
+and two fillable application pages (14 interactive fields). The admissions page
+and homepage footer link to the download. Rebuild it with
+python scripts/build-application-form.py using ReportLab. Fees, deadlines and
+private return channels must be confirmed by admissions. Completing this PDF does
+not submit an online application or create a database record automatically.
