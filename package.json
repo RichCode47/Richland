@@ -14,7 +14,8 @@
     "test:db": "node --test backend/integration/database.integration.js",
     "seed": "node scripts/seed-firebase.js",
     "set-role": "node scripts/set-user-role.js",
-    "test": "node --test"
+    "test": "node --test",
+    "start:preview": "node scripts/start-preview.js"
   },
   "engines": {
     "node": ">=20"

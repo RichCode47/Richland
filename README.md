@@ -139,3 +139,19 @@ WhatsApp links use the official `wa.me` click-to-chat format. On supported
 phones they may open the WhatsApp app; on desktop they open WhatsApp Web when
 available. Verify both configured numbers on real Android and iOS devices
 before enabling the feature.
+
+## Local preview without Firebase credentials
+
+Run `npm run start:preview` and open http://127.0.0.1:3000. This serves the
+complete public website and original assets with a visible preview notice.
+It uses the source programme catalogue and keeps applications, account access,
+and administrator actions unavailable. Set PREVIEW_PORT to choose another port.
+
+The separate PostgreSQL API now includes GET /api/v1/programs,
+GET /api/v1/programs/:slug and GET /api/v1/announcements. These routes use Prisma,
+return active programmes and published announcements, and are not yet connected
+to the public preview. Run it with `npm run start:api` on port 3001.
+
+Validation on 26 November 2026: all 54 tests passed. Live PostgreSQL verification
+was blocked by connection access being denied to 127.0.0.1:5433. Passing fixture
+tests does not establish that the database-backed workflows are operational.
