@@ -322,7 +322,7 @@ test("social settings keep WhatsApp unconfigured and publish the confirmed KPOU 
   assert.equal(response.status, 200);
   assert.equal(settings.whatsappEnabled, false);
   assert.equal(settings.whatsappNumber, null);
-  assert.equal(settings.facebookPageUrl, "https://www.facebook.com/profile.php?id=100079217150517");
+  assert.equal(settings.facebookPageUrl, "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791");
   assert.equal(
     settings.whatsappMessage,
     "Hello, Kings and Priests Online University. I would like to enquire about your academic programs and admission requirements.",
@@ -340,7 +340,7 @@ test("only administrators can configure verified KPOU social contact options", a
     whatsappMessage: "Hello, Kings and Priests Online University. I would like to enquire about your academic programs and admission requirements.",
     whatsappEnabled: true,
     whatsappVerified: true,
-    facebookPageUrl: "https://www.facebook.com/profile.php?id=100079217150517",
+    facebookPageUrl: "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791",
     facebookPageVerified: false,
     socialButtonsVisible: true,
     contactLinksVisible: true,
@@ -363,7 +363,7 @@ test("only administrators can configure verified KPOU social contact options", a
     headers,
     body: JSON.stringify({
       ...candidate,
-      facebookPageUrl: "https://www.facebook.com/profile.php?id=100079217150517",
+      facebookPageUrl: "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791",
       facebookPageVerified: true,
     }),
   });
@@ -380,7 +380,7 @@ test("only administrators can configure verified KPOU social contact options", a
   assert.equal(publicResult.settings.whatsappNumber, "+260960902626");
   assert.equal(publicResult.settings.facebookPageUrl, null);
   assert.equal(verifiedFacebook.status, 200);
-  assert.equal(verifiedPublicResult.settings.facebookPageUrl, "https://www.facebook.com/profile.php?id=100079217150517");
+  assert.equal(verifiedPublicResult.settings.facebookPageUrl, "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791");
   assert.equal(denied.status, 403);
 });
 

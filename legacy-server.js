@@ -36,7 +36,7 @@ const defaultSocialSettings = {
   whatsappMessage: "Hello, Kings and Priests Online University. I would like to enquire about your academic programs and admission requirements.",
   whatsappEnabled: false,
   whatsappVerified: false,
-  facebookPageUrl: "https://www.facebook.com/profile.php?id=100079217150517",
+  facebookPageUrl: "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791",
   facebookPageVerified: true,
   socialButtonsVisible: true,
   contactLinksVisible: true,

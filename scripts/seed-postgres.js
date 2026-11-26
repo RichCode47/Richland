@@ -6,7 +6,7 @@ async function seedCatalogue(prisma) {
   return prisma.$transaction(async tx => {
     for (const name of ["administrator", "lecturer", "student", "applicant"]) await tx.role.upsert({ where: { name }, create: { name }, update: {} });
     for (const p of programs) await tx.academicProgram.upsert({ where: { slug: p.slug }, create: { slug: p.slug, name: p.name, credentialLevel: p.credentialLevel.toUpperCase() }, update: {} });
-    await tx.socialMediaSettings.upsert({ where: { id: "public" }, create: { id: "public", facebookPageUrl: "https://www.facebook.com/profile.php?id=100079217150517", facebookPageVerified: true, contactLinksVisible: true, whatsappEnabled: false, whatsappVerified: false }, update: {} });
+    await tx.socialMediaSettings.upsert({ where: { id: "public" }, create: { id: "public", facebookPageUrl: "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791", facebookPageVerified: true, contactLinksVisible: true, whatsappEnabled: false, whatsappVerified: false }, update: {} });
   });
 }
 async function main() {

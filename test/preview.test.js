@@ -16,7 +16,7 @@ test("preview publishes the source catalog and confirmed social settings", async
   assert.equal((await fetch("/api/programs/unknown")).status, 404);
   const settings = (await (await fetch("/api/social-settings")).json()).settings;
   assert.equal(settings.whatsappEnabled, false);
-  assert.equal(settings.facebookPageUrl, "https://www.facebook.com/profile.php?id=100079217150517");
+  assert.equal(settings.facebookPageUrl, "https://www.facebook.com/kings-and-priests-school-of-ministry-104985781959791");
 });
 
 test("preview keeps admissions, private tracking, and administrator access unavailable", async () => {
