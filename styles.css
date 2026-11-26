@@ -551,3 +551,23 @@ h2 span { color: var(--orange); }
 .kpou-icon-calendar{-webkit-mask-image:url("/assets/icons/ui/calendar.svg");mask-image:url("/assets/icons/ui/calendar.svg")}
 .social-contact-link img,.whatsapp-floating img{border-radius:50%;background:#fff;object-fit:contain}
 .site-footer{flex-wrap:wrap}.icon-attribution{flex-basis:100%;font-size:10px;text-align:center;opacity:.75;margin-top:12px}.icon-attribution a{text-decoration:underline}
+
+/* KPOU learning-led homepage */
+.learning-home .hero { min-height: 660px; grid-template-columns: 1fr; isolation: isolate; }
+.learning-home .hero-art { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; }
+.learning-home .hero-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 38%; }
+.learning-home .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(17,27,51,.97) 5%, rgba(17,27,51,.83) 45%, rgba(17,27,51,.24) 100%); }
+.learning-home .hero-content { max-width: 850px; padding-top: 100px; padding-bottom: 100px; }
+.learning-home .hero h1 { font-size: clamp(44px,6vw,82px); letter-spacing: -.045em; }
+.learning-home .hero-copy { max-width: 510px; font-size: 17px; }
+.learning-home .hero-photo-caption { display: none; }
+.learning-paths { padding-top: 76px; padding-bottom: 40px; }
+.learning-path-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.learning-path-card { display: flex; flex-direction: column; align-items: flex-start; padding: 30px 24px; border: 1px solid var(--line); border-top: 4px solid var(--orange); background: var(--white); border-radius: 6px; transition: box-shadow .2s, transform .2s; }
+.learning-path-card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #19274614; }
+.path-number { color: #087581; font-size: 10px; letter-spacing: .13em; font-weight: 800; margin-bottom: 28px; }
+.learning-path-card h3 { color: var(--green); font: 700 23px/1.25 var(--font-display); letter-spacing: -.03em; }
+.learning-path-card p { color: var(--muted); font-size: 14px; line-height: 1.7; margin-bottom: 28px; }
+.learning-path-card strong { margin-top: auto; color: var(--green); font-size: 12px; }
+@media(max-width: 1000px) { .learning-path-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width: 600px) { .learning-path-grid { grid-template-columns: 1fr; } .learning-home .hero { min-height: 590px; } .learning-home .hero-content { padding: 64px 24px; } .learning-home .hero::after { background: rgba(17,27,51,.82); } .learning-paths { padding-top: 48px; } }
