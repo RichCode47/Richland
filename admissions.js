@@ -61,7 +61,7 @@ async function loadAdmissions() {
       intakeResponse.json(),
     ]);
     if (!programResponse.ok || !intakeResponse.ok) {
-      throw new Error(programResult.error || intakeResult.error || "Admissions information is unavailable.");
+      throw new Error(programResult.message || programResult.error?.message || programResult.error || intakeResult.message || intakeResult.error?.message || intakeResult.error || "Admissions information is unavailable.");
     }
     if (!Array.isArray(programResult.programs) || !programResult.programs.every(isProgram)
       || !Array.isArray(intakeResult.intakes) || !intakeResult.intakes.every(isIntake)) {

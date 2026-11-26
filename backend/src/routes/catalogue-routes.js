@@ -14,9 +14,6 @@ function createCatalogueRouter(prisma) {
   router.get("/programs/:slug", async (request, response) => {
     response.json({ program: await service.getProgram(request.params.slug) });
   });
-  router.get("/announcements", async (_request, response) => {
-    response.json({ announcements: await service.listAnnouncements() });
-  });
   return router;
 }
 module.exports = { createCatalogueRouter };

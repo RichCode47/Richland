@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
-const previewApp = require("../api/index");
+const previewApp = require("../legacy-server").createPreviewApp();
 const { createTestFetch } = require("../test-support/http-client");
 
 const fetch = createTestFetch(previewApp);

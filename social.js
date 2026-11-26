@@ -101,7 +101,7 @@ async function loadSocialSettings() {
     const response = await fetch("/api/social-settings", { cache: "no-store" });
     const result = await response.json();
     if (!response.ok) {
-      throw new Error(result.error || `Social settings request failed (${response.status}).`);
+      throw new Error(result.message || result.error?.message || result.error || `Social settings request failed (${response.status}).`);
     }
     if (!result || !result.settings || typeof result.settings !== "object") {
       throw new Error("The social settings response has an invalid format.");

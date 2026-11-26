@@ -1,3 +1,4 @@
+import { apiFetch as fetch } from "/session-client.js";
 const reviewStatus = document.querySelector("#review-status");
 const applicationSelect = document.querySelector("#review-application");
 const reviewDetail = document.querySelector("#review-detail");
@@ -16,15 +17,14 @@ function showReviewStatus(message, error = false) {
 
 async function admissionsAdminRequest(url, method = "GET", body) {
   if (!administratorUser) throw new Error("Sign in as an administrator to continue.");
-  const token = await administratorUser.getIdToken();
   const response = await fetch(url, {
     method,
     cache: "no-store",
-    headers: { Authorization: `Bearer ${token}`, ...(body ? { "Content-Type": "application/json" } : {}) },
+    headers: { ...(body ? { "Content-Type": "application/json" } : {}) },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "The admissions request could not be completed.");
+  if (!response.ok) throw new Error(result.message || result.error?.message || result.error || "The admissions request could not be completed.");
   return result;
 }
 

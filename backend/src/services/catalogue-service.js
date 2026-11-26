@@ -2,16 +2,10 @@
 const { HttpError } = require("../errors/http-error");
 const programFields = {
   slug: true, name: true, credentialLevel: true, description: true,
-  admissionRequirements: true, duration: true,
+  admissionRequirements: true, duration: true, delivery: true, tuitionInformation: true,
+  tuitionFees: { where: { isActive: true }, select: { name: true, amount: true, currency: true } },
 };
-const credentials = { DIPLOMA: "Diploma", BACHELOR: "Bachelor's Degree", MASTER: "Master's Degree" };
-function publicProgram(row) {
-  return {
-    slug: row.slug, name: row.name, credential_level: row.credentialLevel.toLowerCase(), credential_name: credentials[row.credentialLevel],
-    description: row.description || "", admission_requirements: row.admissionRequirements || "",
-    duration: row.duration, tuition_fees: null,
-  };
-}
+const { programme: publicProgram } = require("./views");
 function createCatalogueService(prisma, now = () => new Date()) {
   return {
     async listPrograms() {

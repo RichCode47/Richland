@@ -138,6 +138,11 @@ enum UniversityEventStatus {
 }
 
 model User {
+  displayName String? @db.VarChar(160)
+  phone String? @db.VarChar(40)
+  city String? @db.VarChar(100)
+  country String? @db.VarChar(100)
+  verificationTokens EmailVerificationToken[]
   id                     String                  @id @default(uuid()) @db.Uuid
   email                  String                  @unique @db.VarChar(320)
   emailVerifiedAt        DateTime?
@@ -204,6 +209,7 @@ model RolePermission {
 }
 
 model Session {
+  csrfHash String? @db.VarChar(128)
   id        String    @id @default(uuid()) @db.Uuid
   userId    String    @db.Uuid
   tokenHash String    @unique @db.VarChar(128)
@@ -272,6 +278,8 @@ model Department {
 }
 
 model AcademicProgram {
+  delivery String @default("online") @db.VarChar(80)
+  tuitionInformation String? @db.VarChar(200)
   id                     String                  @id @default(uuid()) @db.Uuid
   slug                   String                  @unique @db.VarChar(160)
   name                   String                  @db.VarChar(240)
@@ -350,6 +358,15 @@ model AdmissionPeriod {
 }
 
 model Application {
+  reference String? @unique @db.VarChar(40)
+  accessCodeHash String? @db.VarChar(128)
+  country String? @db.VarChar(100)
+  city String? @db.VarChar(100)
+  highestQualification String? @db.VarChar(200)
+  institution String? @db.VarChar(200)
+  personalStatement String?
+  consentAt DateTime?
+  letter Json?
   id                  String            @id @default(uuid()) @db.Uuid
   applicantId         String?           @db.Uuid
   programId           String            @db.Uuid
@@ -1022,6 +1039,7 @@ model Receipt {
 }
 
 model Announcement {
+  audiences String[] @default(["public"])
   id          String    @id @default(uuid()) @db.Uuid
   title       String    @db.VarChar(240)
   content     String
@@ -1080,4 +1098,21 @@ model SocialMediaSettings {
   socialButtonsVisible   Boolean  @default(true)
   contactLinksVisible    Boolean  @default(true)
   updatedAt              DateTime @updatedAt
+}
+
+model EmailVerificationToken {
+ id String @id @default(uuid()) @db.Uuid
+ userId String @db.Uuid
+ tokenHash String @unique @db.VarChar(128)
+ expiresAt DateTime
+ usedAt DateTime?
+ createdAt DateTime @default(now())
+ user User @relation(fields:[userId], references:[id], onDelete:Cascade)
+ @@index([userId, expiresAt])
+}
+
+model RateLimitBucket {
+ key String @id @db.VarChar(200)
+ windowStart DateTime
+ count Int @default(0)
 }

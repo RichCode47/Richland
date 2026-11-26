@@ -26,11 +26,11 @@ async function applicationRequest(url, body) {
   const response = await fetch(url, {
     method: "POST",
     cache: "no-store",
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": (document.cookie || "").split(";").map(x => x.trim()).find(x => x.startsWith("__Host-kpou_csrf=") || x.startsWith("kpou_csrf="))?.split("=").slice(1).join("=") || "" },
     body: JSON.stringify(body),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "The application request could not be completed.");
+  if (!response.ok) throw new Error(result.message || result.error?.message || result.error || "The application request could not be completed.");
   return result;
 }
 

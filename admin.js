@@ -1,14 +1,5 @@
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import { request, apiFetch as fetch } from "/session-client.js";
 import { clearApplicationReview, loadApplicationReview } from "/applications-admin.js";
-import {
-  browserSessionPersistence,
-  getAuth,
-  onAuthStateChanged,
-  setPersistence,
-  signInWithEmailAndPassword,
-  signOut,
-} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-
 const status = document.querySelector("#admin-status");
 const loginSection = document.querySelector("#admin-login-section");
 const loginForm = document.querySelector("#admin-login-form");
@@ -16,7 +7,7 @@ const settingsPanel = document.querySelector("#social-settings-panel");
 const programForm = document.querySelector("#program-settings-form");
 const settingsForm = document.querySelector("#social-settings-form");
 const signOutButton = document.querySelector("#admin-sign-out");
-let auth;
+
 let currentUser;
 
 function showStatus(message, isError = false) {
@@ -36,17 +27,16 @@ function fillSettings(settings) {
 }
 
 async function requestAdminSettings(method = "GET", body) {
-  const token = await currentUser.getIdToken();
+  const token = "";
   const response = await fetch("/api/admin/social-settings", {
     method,
     headers: {
-      Authorization: `Bearer ${token}`,
       ...(body ? { "Content-Type": "application/json" } : {}),
     },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "The settings request failed.");
+  if (!response.ok) throw new Error(result.message || result.error?.message || result.error || "The settings request failed.");
   return result.settings;
 }
 
@@ -54,7 +44,7 @@ async function loadProgramDetails(slug) {
   if (!slug) return;
   const response = await fetch(`/api/programs/${encodeURIComponent(slug)}`, { cache: "no-store" });
   const result = await response.json();
-  if (!response.ok) throw new Error(result.error || "Program details could not be loaded.");
+  if (!response.ok) throw new Error(result.message || result.error?.message || result.error || "Program details could not be loaded.");
   programForm.elements.description.value = result.program.description;
   programForm.elements.admissionRequirements.value = result.program.admission_requirements;
   programForm.elements.duration.value = result.program.duration || "";
@@ -106,11 +96,10 @@ programForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const slug = programForm.elements.programSlug.value;
   try {
-    const token = await currentUser.getIdToken();
+    const token = "";
     const response = await fetch(`/api/admin/programs/${encodeURIComponent(slug)}`, {
       method: "PUT",
       headers: {
-        Authorization: `Bearer ${token}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
@@ -121,7 +110,7 @@ programForm.addEventListener("submit", async (event) => {
       }),
     });
     const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Program details could not be saved.");
+    if (!response.ok) throw new Error(result.message || result.error?.message || result.error || "Program details could not be saved.");
     showStatus("Program details saved.");
   } catch (error) {
     console.error("KPOU program details save failed:", error);
@@ -134,7 +123,8 @@ loginForm.addEventListener("submit", async (event) => {
   const email = loginForm.elements.email.value.trim();
   const password = loginForm.elements.password.value;
   try {
-    await signInWithEmailAndPassword(auth, email, password);
+    await request("/api/auth/login", "POST", { email, password });
+    await initializeAdmin();
   } catch (error) {
     console.error("KPOU administrator sign-in failed:", error);
     showStatus("Sign-in failed. Check your credentials and administrator access.", true);
@@ -165,7 +155,8 @@ settingsForm.addEventListener("submit", async (event) => {
 
 signOutButton.addEventListener("click", async () => {
   try {
-    await signOut(auth);
+    await request("/api/auth/logout", "POST", {});
+    await initializeAdmin();
   } catch (error) {
     console.error("KPOU administrator sign-out failed:", error);
     showStatus("Sign-out failed. Reload the page and try again.", true);
@@ -173,30 +164,11 @@ signOutButton.addEventListener("click", async () => {
 });
 
 async function initializeAdmin() {
+  currentUser = null; clearApplicationReview(); settingsPanel.hidden = true; signOutButton.hidden = true; loginSection.hidden = false;
   try {
-    const response = await fetch("/api/client-config", { cache: "no-store" });
-    const config = await response.json();
-    if (!response.ok) throw new Error(config.error || "Firebase authentication is not configured.");
-
-    auth = getAuth(initializeApp(config));
-    await setPersistence(auth, browserSessionPersistence);
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        loadAdminSettings(user);
-      } else {
-        currentUser = null;
-        clearApplicationReview();
-        settingsPanel.hidden = true;
-        signOutButton.hidden = true;
-        loginSection.hidden = false;
-        showStatus("Sign in with an administrator account to continue.");
-      }
-    });
-  } catch (error) {
-    console.error("Could not initialize Firebase authentication for KPOU administration:", error);
-    loginSection.hidden = true;
-    showStatus("Administrator sign-in is unavailable. Check the Firebase web configuration.", true);
-  }
+    const { user } = await request("/api/auth/session");
+    if (user?.roles.includes("administrator")) await loadAdminSettings(user);
+    else showStatus(user ? "Your account does not have administrator access. Open the university portal for your role." : "Sign in with an administrator account to continue.");
+  } catch (error) { showStatus(error.message, true); }
 }
-
 initializeAdmin();

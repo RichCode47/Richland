@@ -7,15 +7,21 @@
   "scripts": {
     "start": "node server.js",
     "start:api": "node backend/src/server.js",
-    "build": "npm run db:generate",
+    "build": "npm run db:generate && node scripts/build-vercel.js",
     "db:generate": "prisma generate --schema backend/prisma/schema.prisma",
     "db:validate": "prisma validate --schema backend/prisma/schema.prisma",
     "test:api": "node --test backend/tests",
     "test:db": "node --test backend/integration/database.integration.js",
-    "seed": "node scripts/seed-firebase.js",
-    "set-role": "node scripts/set-user-role.js",
+    "seed": "node scripts/seed-postgres.js",
     "test": "node --test",
-    "start:preview": "node scripts/start-preview.js"
+    "start:preview": "node server.js",
+    "build:site": "node scripts/build-vercel.js",
+    "db:migrate": "prisma migrate deploy",
+    "db:status": "prisma migrate status",
+    "seed:dev": "node scripts/seed-postgres.js",
+    "bootstrap:admin": "node scripts/bootstrap-admin.js",
+    "test:sql": "node --test backend/tests/full-stack.test.js",
+    "verify:live": "node scripts/verify-live.js"
   },
   "engines": {
     "node": ">=20"
@@ -26,11 +32,11 @@
     "bootstrap": "^6.0.0-alpha.1",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
-    "firebase-admin": "^14.5.0",
     "helmet": "^8.1.0",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "prisma": "7.10.1"
+    "prisma": "7.10.1",
+    "@electric-sql/pglite": "0.4.3"
   }
 }

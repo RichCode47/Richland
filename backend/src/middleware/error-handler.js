@@ -31,11 +31,15 @@ function createErrorHandler(logger = console) {
       status = 409;
       code = "CONFLICT";
       message = "The request conflicts with an existing record.";
+    } else if (error?.code === "P2003") {
+      status = 409; code = "RELATED_RECORD_CONFLICT"; message = "A required related record is missing or still in use.";
     } else if (error?.code === "P2025") {
       status = 404;
       code = "NOT_FOUND";
       message = "The requested resource was not found.";
     }
+
+    if (["EACCES", "ECONNREFUSED", "ETIMEDOUT", "P1001", "P1002", "P1017", "P2021", "P2022"].includes(error?.code)) { status = 503; code = "DATABASE_UNAVAILABLE"; message = "The database is unavailable or its migrations are pending."; }
 
     if (status >= 500) {
       logger.error?.("KPOU API request failed.", {
@@ -46,6 +50,7 @@ function createErrorHandler(logger = console) {
     }
 
     response.status(status).json({
+      message,
       error: {
         code,
         message,

@@ -32,7 +32,7 @@ async function loadProgram() {
     });
     const result = await response.json();
     if (!response.ok) {
-      throw new Error(result.error || `Program request failed (${response.status}).`);
+      throw new Error(result.message || result.error?.message || result.error || `Program request failed (${response.status}).`);
     }
     if (!result || !isProgram(result.program)) {
       throw new Error("The program details response has an invalid format.");

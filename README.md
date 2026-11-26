@@ -1,157 +1,202 @@
-# Kings and Priests Online University (KPOU)
+# Kings & Priests Online University (KPOU)
 
-The public website presents KPOU's ten-program academic catalogue, graduation
-gallery, historical intake information, and contact options. Program details,
-admission periods, and social media settings are served through Firebase.
+KPOU retains its original public HTML/CSS/JavaScript design, logo, programme catalogue
+presentation and graduation gallery. The active Express runtime now uses PostgreSQL
+through Prisma for programmes, admissions, accounts, enrolment, courses and announcements.
 
-## Local setup
+## Current verification status
 
-Requirements: Node.js 20 or newer, a Firebase project with Authentication and
-Cloud Firestore enabled, and Firebase Admin credentials available through
-Application Default Credentials.
+- Prisma schema validation and client generation passed.
+- Production static build passed.
+- 76 automated tests passed, including 22 full-stack SQL/security workflow tests.
+- SQL tests execute generated Prisma SQL and both migrations on an isolated PGlite
+  PostgreSQL WASM engine through a test-only pool. No fake database responses are
+  used in those 22 tests. This does not verify an installed PostgreSQL server.
+- Actual localhost PostgreSQL migration and connectivity checks remain blocked
+  in the agent environment: Windows socket error 10013 / EACCES. Live service
+  readiness and browser end-to-end behavior are not claimed.
+- No production deployment, production migration or external email was performed.
 
-1. Install dependencies with `npm install`.
-2. Copy `.env.example` to `.env`. Set the Firebase project ID and the web app's
-   API key, Auth domain, and App ID. These web configuration values identify
-   the Firebase client; they are not service-account credentials.
-3. Configure server credentials using Application Default Credentials (for
-   local development, `gcloud auth application-default login`; in deployment,
-   use the hosting platform's service identity). Do not commit service-account
-   keys or place them in browser configuration.
-4. Deploy the restrictive Firestore rules with the Firebase CLI:
-   `firebase deploy --only firestore:rules`.
-5. Seed the canonical ten programs and archive the July 2026 intake with
-   `npm run seed`.
-6. Start the website with `npm start` and run its tests with `npm test`.
+## Requirements and setup
 
-The `academicPrograms`, `admissionPeriods`, and `siteSettings/social` Firestore
-documents are accessed through the server API. Direct client access is denied
-by Firestore rules. Administrator API requests require a Firebase ID token
-whose administrator role was assigned through a trusted Admin SDK identity.
-To assign a role, set `KPOU_USER_UID` and `KPOU_USER_ROLE` (`administrator`,
-`lecturer`, or `student`) in the local environment, then run `npm run set-role`.
+Use Node.js 22.12+ or a supported newer Node release, npm, and PostgreSQL.
+Prisma's installed requirement is ^20.19 || ^22.12 || >=24.0.
 
-## Running tests
+1. Copy .env.example to .env if .env does not already exist.
+2. Set DATABASE_URL for your existing local database; the observed configuration
+   is 127.0.0.1:5433/kpou_dev. Do not overwrite working credentials.
+3. Set APP_ORIGIN to the exact browser origin, e.g. http://127.0.0.1:3000.
+4. Run npm ci.
+5. Run npm run test:db to verify the actual local service.
+6. Run npm run db:validate and npm run db:migrate.
+7. Optionally run npm run seed:dev for the confirmed ten programme identities,
+   roles and confirmed Facebook setting. It only creates missing development
+   records; existing data is preserved. It never opens an intake.
+8. Run npm test and npm run build.
+9. Run npm start and open http://127.0.0.1:3000.
+10. In another terminal, run npm run verify:live.
 
-Run `npm test` for the full suite or `npm run test:api` for the versioned API
-checks. HTTP tests send requests through Node's HTTP parser and the real Express
-middleware and routes using in-memory streams. They run without opening a local
-network port and require no additional testing dependencies.
+Run those commands in your normal PowerShell terminal when the agent environment
+denies socket access. The guarded launcher checks the real database, applies migrations, tests/builds,
+selects a free application port, starts the app hidden, and runs live CRUD/HTTP
+verification. It prints the URL and the exact command to stop its process:
 
-The application tests use database and authentication fixtures. The separate
-`npm run test:db` command checks connectivity to the local `kpou_dev` database.
+~~~powershell
+Set-Location 'C:\Users\gaspe\Downloads\CV_Collection_2026-10-27\Richland'
+.\scripts\start-local.ps1 -SkipInstall -SeedDevelopmentCatalogue
+~~~
 
-## Vercel website preview
+Do not change execution policy or firewall rules to run this script. If script
+execution is restricted, run the individual npm commands above in PowerShell.
 
-Vercel builds the public website with `node scripts/build-vercel.js`. The
-generated `public/` directory contains only the explicitly published website
-files, original assets, and Bootstrap distribution files. All preview pages
-display an availability notice.
+npm start serves the frontend and API together; a separate API process is
+optional (npm run start:api, port 3001). The frontend uses relative /api URLs, so
+no cross-origin setup is required. npm run start:preview now starts the actual
+PostgreSQL application too.
 
-The `api/index.js` entry point exports a read-only Express preview app, while
-Vercel serves the explicit `public/` output directory as static files. It presents the
-ten programs defined in source and the confirmed social contact settings.
-Applications, private status lookups, sign-in, and administrator actions return
-an unavailable response. No admission intake is opened. Database readiness
-returns HTTP 503 until the hosted PostgreSQL backend is implemented and connected.
-Firebase services are not initialized by the preview deployment.
+## Safe migration policy
 
-## Public navigation and heroes
+The new migration adds nullable profile/application fields, session CSRF hashes,
+programme delivery/tuition information, announcement audiences, email verification
+tokens and persistent rate-limit buckets. It does not drop tables or change
+existing IDs, passwords, relationships or records. Apply it with migrate deploy.
 
-The public pages use the installed Bootstrap 6 alpha stylesheet and module
-bundle, served locally through two explicit `/vendor/bootstrap/` routes.
-The sticky navbar becomes a keyboard-accessible drawer on smaller screens.
-The homepage includes a graduation-photo hero, qualification shortcuts that
-filter the program catalogue, and an admissions hero linking to published
-intake information. Admission availability remains controlled by the API.
+If the installed database was created manually and Prisma reports P3005 (an
+unbaselined nonempty schema), first back up and compare its schema with the initial
+migration. Only after confirming that the initial schema was already applied,
+record that fact with:
 
-The graduation gallery uses a Bootstrap 6 carousel with nine supplied original
-photographs, previous/next buttons, slide indicators, keyboard and touch
-navigation, and a play/pause control. Photos fit within the frame without
-cropping. Autoplay advances every six seconds, stops after manual navigation,
-and starts paused when the visitor prefers reduced motion.
+~~~powershell
+npx prisma migrate resolve --applied 20261027000000_init
+npm run db:migrate
+~~~
 
-## Applicant registration and acceptance letters
+Never use migrate reset, force-reset or an unreviewed db push on existing records.
+The agent has not verified whether that baseline step is necessary on your server.
 
-Applicants register at `/admissions.html#apply` and receive a reference plus a
-private access code. Both are required to check status at
-`/admissions.html#track-application`. Downloadable tracking details are shown
-after a confirmed submission; the private code is not stored in browser
-storage, URLs, or plain text in Firestore. Keep it safe and contact admissions
-if it is lost. These details provide access to applicant information.
+## First administrator
 
-The active Firebase-backed server stores applications in the `applications`
-collection. Submission rechecks the published program and a future, open intake
-inside a Firestore transaction. Direct Firestore client access stays denied.
-Public submission and lookup requests have per-process rate limits; configure
-deployment-level abuse protection and trusted proxy handling for scaled hosting.
+Self-registration creates applicants only. Roles cannot be supplied by public
+registration. Provision an administrator once from a trusted terminal; no default
+password is installed.
 
-Authorized administrators use `/admin.html` to publish confirmed intake dates,
-review the latest 100 applications, and record under-review, acceptance, or
-rejection decisions. Acceptance requires explicit administrator confirmation.
-Final decisions and issued letter snapshots are preserved; repeated acceptance
-requests return the original letter rather than issuing a different one.
+~~~powershell
+$env:ALLOW_ADMIN_BOOTSTRAP = 'true'
+$env:KPOU_ADMIN_EMAIL = Read-Host 'Administrator email'
+$secretPassword = Read-Host 'Administrator password (12+ characters)' -AsSecureString
+$env:KPOU_ADMIN_PASSWORD = [Net.NetworkCredential]::new('', $secretPassword).Password
+try { npm run bootstrap:admin }
+finally {
+  Remove-Item Env:KPOU_ADMIN_PASSWORD,Env:KPOU_ADMIN_EMAIL,Env:ALLOW_ADMIN_BOOTSTRAP -ErrorAction SilentlyContinue
+}
+~~~
 
-Only accepted applicants receive a letter through their private status lookup.
-The letter uses the supplied KPOU logo, approved applicant/program/intake data,
-the issue date, and the Admissions Office designation. It has no invented fees,
-signature, enrolment deadline, or accreditation claims. Applicants can print it
-or choose Save as PDF in the browser print dialog. No emails are sent
-automatically. Live use requires configured Firebase services, administrator
-accounts, seeded programs, and an administrator-published future open intake.
+The command refuses to overwrite an existing account. Existing administrators
+manage roles from /portal.html. The last active administrator cannot be removed.
+Role changes revoke the affected user's sessions.
 
-## PostgreSQL migration status
+## User workflows
 
-The target backend is PostgreSQL with Prisma. The initial relational schema and
-SQL migration are in `backend/prisma/`. The reviewed initial migration has been
-applied to the local `kpou_dev` database. The public website and existing API
-still use Firebase during this staged migration; no Firebase project or data
-has been accessed or changed by the PostgreSQL work.
+- /account.html: applicant account creation, login, recovery and email verification.
+- /portal.html: profile and role-specific dashboards.
+- /admin.html: intake publication, application review, immutable acceptance letters,
+  approved programme details and verified social settings.
+- /admissions.html: applicant submission, private tracking and printable acceptance letter.
+- /courses.html: course catalogue; add ?id=COURSE_UUID for an individual course.
+- /announcements.html: public and signed-in role-scoped announcement feed.
 
-Set `DATABASE_URL` to a local or staging database only when running database
-operations. Schema validation and client generation do not connect to a
-database; if `DATABASE_URL` is absent, Prisma CLI configuration uses only a
-local `kpou_dev` URL. Do not apply migrations to production without explicit
-approval.
+Administrators create academic years, semesters, courses and lecturer assignments.
+Only an accepted application belonging to the signed-in account can create a student
+record. The transaction assigns a unique student number and student role.
+Students register for available courses in their approved programme and record
+self-reported learning progress. This progress does not modify official grades.
+Assigned lecturers publish secure external learning-material links and see their
+course registrations. Binary file uploads are not included.
 
-The versioned Express API is a separate process so PostgreSQL development does
-not interrupt the Firebase-backed site:
+No academic course content, fees, admission dates or accreditation claims are
+invented. Publish only information approved by KPOU.
 
-1. Configure `DATABASE_URL` in the ignored local `.env` file.
-2. Generate the Prisma client with `npm run build`.
-3. Start the API with `npm run start:api` (default: `127.0.0.1:3001`).
-4. Check liveness at `/api/v1/health/live` and database readiness at
-   `/api/v1/health/ready`.
-5. Run API unit tests with `npm run test:api` and the read-only local database
-   connectivity check with `npm run test:db`. The database check runs only
-   against localhost `kpou_dev` and does not modify data.
+## Authentication and security
 
-## Social media settings
+Passwords use scrypt with per-password random salts. Sessions use opaque random
+tokens stored as SHA-256 hashes in PostgreSQL. Production cookies are Secure,
+HttpOnly, SameSite=Lax, host-only and expiring. The CSRF cookie is intentionally
+readable by the frontend and is bound to a server-side session hash. Writes check
+CSRF and Origin/Sec-Fetch-Site. Authenticated data is not cached.
 
-Open `/admin.html` and sign in with an authorized administrator account to
-configure the WhatsApp number/message and visibility, or update the Facebook
-destination. The Facebook profile supplied by KPOU and confirmed as official is
-published by default. WhatsApp links and the floating button remain hidden
-until an administrator confirms that the selected number is WhatsApp-enabled.
-No Facebook Page Plugin is enabled.
+Authorization is enforced server-side; roles are read from PostgreSQL on each
+authenticated request. Input schemas are allowlisted. ORM parameters, restricted
+static files, security headers, output via textContent, serializable admissions
+transactions and persistent database-backed rate limits protect data.
 
-WhatsApp links use the official `wa.me` click-to-chat format. On supported
-phones they may open the WhatsApp app; on desktop they open WhatsApp Web when
-available. Verify both configured numbers on real Android and iOS devices
-before enabling the feature.
+Configure TRUST_PROXY_HOPS only for your known deployment proxy. The default 0
+does not trust arbitrary forwarded headers. Behind Vercel, review proxy topology
+before setting it to 1. Rate limits are shared through PostgreSQL.
 
-## Local preview without Firebase credentials
+## Email verification and recovery
 
-Run `npm run start:preview` and open http://127.0.0.1:3000. This serves the
-complete public website and original assets with a visible preview notice.
-It uses the source programme catalogue and keeps applications, account access,
-and administrator actions unavailable. Set PREVIEW_PORT to choose another port.
+Optional server-side EMAIL_DELIVERY_URL (HTTPS) and EMAIL_DELIVERY_KEY integrate
+a trusted delivery service. It accepts {to, template, actionUrl}; template is
+verify-email or reset-password. APP_ORIGIN generates the browser link. Tokens are
+hashed in PostgreSQL, expire, and can be consumed once. Links use URL fragments
+and the account page removes them from the address bar on load.
 
-The separate PostgreSQL API now includes GET /api/v1/programs,
-GET /api/v1/programs/:slug and GET /api/v1/announcements. These routes use Prisma,
-return active programmes and published announcements, and are not yet connected
-to the public preview. Run it with `npm run start:api` on port 3001.
+Without a configured delivery service, email recovery/verification report explicit
+unavailability. No email delivery is simulated. The transport was tested with a
+capture-only function, not a real provider.
 
-Validation on 26 November 2026: all 54 tests passed. Live PostgreSQL verification
-was blocked by connection access being denied to 127.0.0.1:5433. Passing fixture
-tests does not establish that the database-backed workflows are operational.
+## API
+
+/api is canonical; /api/v1 is an equivalent compatibility prefix.
+
+| Area | Routes |
+| --- | --- |
+| Health | GET /health/live, /health/ready; GET /health aliases readiness |
+| Accounts | GET /auth/session, /auth/profile; POST /auth/register, /auth/login, /auth/logout; PATCH /auth/profile |
+| Recovery | POST /auth/forgot-password, /auth/reset-password, /auth/request-verification, /auth/verify-email |
+| Programmes | GET /programs, /programs/:slug; GET/POST /admin/programs; PUT/DELETE /admin/programs/:slug |
+| Intakes | GET /admission-periods; PUT /admin/admission-periods/:slug |
+| Applications | POST /applications, /applications/status; GET /my/applications, /admin/applications; PUT /admin/applications/:reference/decision |
+| Students | POST /student/register; GET /student/profile; POST /student/enrolments; PUT /student/progress/:courseId |
+| Courses | GET /courses, /courses/:id, /lecturer/courses, /admin/courses; POST /admin/courses; PUT/DELETE /admin/courses/:id |
+| Teaching | PUT /admin/courses/:id/lecturer; POST /courses/:id/materials; PUT /courses/:id/materials/:materialId |
+| Calendar | GET /semesters, /admin/academic-years; POST /admin/academic-years, /admin/semesters |
+| Notices | GET /announcements, /admin/announcements; POST /admin/announcements; PUT/DELETE /admin/announcements/:id |
+| Administration | GET /dashboard, /admin/users, /admin/students, /admin/lecturers; PUT /admin/users/:id, /admin/students/:id |
+| Contacts | GET /social-settings, /admin/social-settings; PUT /admin/social-settings |
+
+Errors contain message plus error.code, error.message and error.requestId. Private
+tracking never returns an access-code hash. Public programme fields match the
+existing frontend's snake_case contract.
+
+## Vercel preparation
+
+npm run build generates Prisma and copies only allowlisted frontend files/assets
+to public/. api/index.js initializes and reuses the PostgreSQL application per
+function instance. vercel.json rewrites /api requests to that function.
+
+Use a hosted, TLS-enabled PostgreSQL service reachable from Vercel; localhost in
+your laptop cannot serve a hosted deployment. Set DATABASE_URL, APP_ORIGIN to the
+exact HTTPS deployment origin, NODE_ENV=production and DATABASE_POOL_MAX=3.
+Use a provider's pooled connection URL; configure your deployment's trusted proxy
+count. Configure the optional email transport separately.
+
+Apply reviewed migrations to staging using an authorized operator/CI before
+deployment. Test actual signup/login, role access, applications, enrolment and
+announcement feeds on staging. For production, repeat against the intended
+database and exact deployment origin. No secrets belong in frontend code,
+public/, Git or build artifacts. Deployment is prepared but has not been run.
+
+## Tests and legacy boundary
+
+npm test runs all unit, regression, frontend-behavior and embedded-SQL tests.
+npm run test:sql isolates the 22 new SQL workflow/security tests.
+npm run test:db and npm run verify:live require actual network access.
+
+legacy-server.js, applications-api.js and old Firebase seed/test helpers are
+retained for historical regression comparison only. They are not imported by the
+active runtime or Vercel API; firebase-admin is removed from runtime dependencies
+and package-lock.json. No Firebase project was accessed or altered. Any external
+Firebase records/accounts have not been imported into PostgreSQL.
+
+See REPAIR_REPORT.md for findings, file inventory, evidence and acceptance status.

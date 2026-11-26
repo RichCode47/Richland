@@ -127,7 +127,7 @@ async function loadPrograms() {
     const response = await fetch("/api/programs", { cache: "no-store" });
     const result = await response.json();
     if (!response.ok) {
-      throw new Error(result.error || `Program request failed (${response.status}).`);
+      throw new Error(result.message || result.error?.message || result.error || `Program request failed (${response.status}).`);
     }
     if (!result || !Array.isArray(result.programs) || !result.programs.every(isProgram)) {
       throw new Error("The program catalog response has an invalid format.");
@@ -157,7 +157,7 @@ async function loadAdmissionPeriods() {
     const response = await fetch("/api/admission-periods", { cache: "no-store" });
     const result = await response.json();
     if (!response.ok) {
-      throw new Error(result.error || `Admission period request failed (${response.status}).`);
+      throw new Error(result.message || result.error?.message || result.error || `Admission period request failed (${response.status}).`);
     }
     if (!result || !Array.isArray(result.intakes) || !result.intakes.every(isIntake)) {
       throw new Error("The admission period response has an invalid format.");
@@ -174,10 +174,10 @@ async function loadAdmissionPeriods() {
 
     const hasOpenIntake = intakes.some((intake) => intake.status === "open");
     intakeStatus.textContent = hasOpenIntake
-      ? "An intake is marked open. Contact the university for application information."
+      ? "An intake is open. Apply through the admissions page."
       : "No future intake is open for applications.";
     admissionsNote.textContent = hasOpenIntake
-      ? "Contact the university for application information about a published intake."
+      ? "Complete your online application on the admissions page for a published open intake."
       : "Applications are not being accepted while no future intake is open. Call the university to ask about future intake announcements.";
   } catch (error) {
     console.error("Could not load KPOU admission periods:", error);
